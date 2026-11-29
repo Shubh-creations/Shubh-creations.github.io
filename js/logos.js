@@ -31,7 +31,7 @@ const LOGOS = {
     <circle cx="16" cy="16" r="2.5" fill="#E6DCC8"/>
   </svg>`,
 
-  vcare: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  supercare: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
     <rect width="32" height="32" rx="8" fill="#D8CBB3" fill-opacity="0.12" stroke="#D8CBB3" stroke-width="1.5"/>
     <path d="M16 9V23M9 16H23" stroke="#D8CBB3" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="16" cy="16" r="3" fill="#E6DCC8"/>

@@ -79,7 +79,7 @@
 - **Section 2 — Flagship Ventures & Active Builds:** Bento grid of 6 active systems (Suranyx, Vadhu-Var, CUAS, AI-Shorts-Factory, Sarva Flow, Rodimus Tech) with 3 tags and `[ Architecture ]` spec button.
 - **Section 3 — AI-Native Velocity:** 3-column strip on agentic execution, deterministic rigor, and zero-bloat infra.
 - **Section 4 — Interactive Systems Lab:** 2-tab interactive card: Suranyx SHA-256 Ledger Verifier & Vadhu-Var RLS InitPlan Benchmark.
-- **Section 5 — Founder Track Record & GitHub Index:** 2-column editorial block with leadership milestones and verified open-source repos (`Devprime-adk`, `Counter-UAS`, `Vehicle-detection-and-tracking`, `Vcare`).
+- **Section 5 — Founder Track Record & GitHub Index:** 2-column editorial block with leadership milestones and verified open-source repos (`Devprime-adk`, `Counter-UAS`, `Vehicle-detection-and-tracking`, `SuperCare`).
 - **Section 6 — Minimal Footer:** Identity, `Press ⌘K` shortcut hint, and 1-click conversion channels.
 
 ---

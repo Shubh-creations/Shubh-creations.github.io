@@ -40,9 +40,9 @@ class NeuralAssistant {
         badge: "Devprime ADK // RL"
       },
       {
-        triggers: ["vcare", "agent", "super agent", "assistive", "orchestration"],
-        response: "Vcare (https://github.com/Shubh-creations/Vcare) is an intelligent autonomous super agent architecture engineered by Shubham in TypeScript. It routes complex user intents across multiple operational domains with modular tool-calling and structured conversational state memory.",
-        badge: "Vcare // Autonomous Agent"
+        triggers: ["supercare", "super care", "agent", "super agent", "assistive", "orchestration"],
+        response: "SuperCare (https://github.com/Shubh-creations/SuperCare) is a private repository by Shubham focused on intelligent care and autonomous workflow systems.",
+        badge: "SuperCare // Private Repo"
       },
       {
         triggers: ["vehicle", "tracking", "adas", "cuda", "opencv", "fps", "speedup"],
@@ -51,7 +51,7 @@ class NeuralAssistant {
       },
       {
         triggers: ["github", "repos", "commits", "open source", "code"],
-        response: "Explore Shubham's open-source repositories and engineering activity at https://github.com/Shubh-creations. Key repos include Counter-UAS, CUAS-MAin-, Devprime-adk, Vehicle-detection-and-tracking, and Vcare.",
+        response: "Explore Shubham's open-source repositories and engineering activity at https://github.com/Shubh-creations. Key repos include Counter-UAS, CUAS-MAin-, Devprime-adk, Vehicle-detection-and-tracking, and SuperCare (private).",
         badge: "GitHub // Shubh-creations"
       },
       {

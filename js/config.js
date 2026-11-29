@@ -208,12 +208,12 @@ const SITE_CONFIG = {
       tags: ["OpenCV", "CUDA", "ADAS"]
     },
     {
-      name: "Vcare",
-      desc: "TypeScript multi-domain autonomous agent orchestration & state graphs",
-      language: "TypeScript",
-      stars: 7,
-      url: "https://github.com/Shubh-creations/Vcare",
-      tags: ["TypeScript", "Agents", "Tools"]
+      name: "SuperCare",
+      desc: "Private repository — intelligent care & autonomous workflow system",
+      language: "Private",
+      stars: 0,
+      url: "https://github.com/Shubh-creations/SuperCare",
+      tags: ["Private", "AI", "Systems"]
     }
   ],
 
