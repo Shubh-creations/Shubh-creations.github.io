@@ -2,7 +2,7 @@
  * Shubham Pawar // 4x Founder & Systems Architect
  * Ultra-Minimalist Founder Portfolio Engine
  * Benchmarked: Paco Coursey, Rauno Freiberg, Linear
- * Palette: Matte Black (#0B0B0D) + Warm Sand (#D8CBB3)
+ * Palette: Matte Black (#000000) + Warm Sand (#D8CBB3)
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -184,7 +184,7 @@ function renderFounderTrackRecord() {
 
   container.innerHTML = config.founderExperience.map((item) => `
     <div class="relative pl-6 pb-6 last:pb-1 border-l border-white/[0.08] group">
-      <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[var(--accent)] ring-4 ring-[#0B0B0D]"></div>
+      <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[var(--accent)] ring-4 ring-[#000000]"></div>
       <div class="text-[11px] font-mono text-[var(--accent)] mb-0.5">${item.period}</div>
       <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-[var(--accent)] transition-colors">
         ${item.role} <span class="text-[#71717A] font-normal">at ${item.organization}</span>
@@ -307,7 +307,7 @@ function setupHeroDeviceSwitcher() {
       </div>
 
       <!-- Center Metric Hero Box -->
-      <div class="p-3.5 rounded-xl bg-[#08080A] border border-white/[0.06] text-center space-y-1 my-1">
+      <div class="p-3.5 rounded-xl bg-[#000000] border border-white/[0.06] text-center space-y-1 my-1">
         <div class="text-[10px] font-mono uppercase tracking-widest text-[#71717A]">${dev.metricLabel}</div>
         <div class="text-2xl font-black font-mono text-white tracking-tight">${dev.metricVal}</div>
         <div class="text-[11px] font-mono text-emerald-400 font-medium">${dev.subMetric}</div>
@@ -404,7 +404,7 @@ function setupArchitectureDrawer() {
           <h4 class="text-xs font-mono uppercase tracking-wider text-[#71717A] mb-3 font-semibold">Core Invariants & Guarantees</h4>
           <div class="space-y-2.5">
             ${spec.invariants.map(inv => `
-              <div class="p-3.5 rounded-xl bg-[#0E0E12] border border-white/[0.06]">
+              <div class="p-3.5 rounded-xl bg-[#050505] border border-white/[0.06]">
                 <h5 class="text-sm font-bold text-white mb-1">${inv.name}</h5>
                 <p class="text-xs text-[#A1A1AA] leading-relaxed font-normal">${inv.desc}</p>
               </div>
@@ -420,7 +420,7 @@ function setupArchitectureDrawer() {
               Copy Code
             </button>
           </div>
-          <pre class="p-4 rounded-xl bg-[#08080A] border border-white/[0.08] text-xs font-mono text-[#A1A1AA] overflow-x-auto"><code id="drawer-code-block">${escapeHtml(spec.codeSnippet)}</code></pre>
+          <pre class="p-4 rounded-xl bg-[#000000] border border-white/[0.08] text-xs font-mono text-[#A1A1AA] overflow-x-auto"><code id="drawer-code-block">${escapeHtml(spec.codeSnippet)}</code></pre>
         </div>
       </div>
     `;
@@ -676,7 +676,7 @@ function setupDossierModal() {
             <p class="text-xs text-[#A1A1AA] mt-0.5">${slide.subtitle}</p>
           </div>
           <p class="text-sm text-[#F4F4F5] leading-relaxed font-normal">${slide.content}</p>
-          <div class="p-4 rounded-xl bg-[#08080A] border border-white/[0.06] space-y-2">
+          <div class="p-4 rounded-xl bg-[#000000] border border-white/[0.06] space-y-2">
             <div class="text-[10px] font-mono uppercase tracking-wider text-[#71717A] font-semibold">Key Architecture Invariants</div>
             <ul class="space-y-1.5 text-xs text-[#A1A1AA]">
               ${slide.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-[var(--accent)] shrink-0 font-bold">•</span><span>${b}</span></li>`).join('')}
@@ -805,7 +805,7 @@ if (typeof window !== "undefined") {
 function setupConsoleEasterEgg() {
   const styles = [
     "color: #D8CBB3",
-    "background: #0B0B0D",
+    "background: #000000",
     "font-size: 13px",
     "padding: 10px 16px",
     "border-radius: 8px",

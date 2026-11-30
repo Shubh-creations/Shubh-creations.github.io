@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="theme-color" content="#000000" />
   <link rel="canonical" href="https://shubhampawar.is-a.dev" />
 
   <!-- Schema.org JSON-LD Structured Data -->
@@ -119,9 +119,9 @@
       theme: {
         extend: {
           colors: {
-            themeBlack: '#0B0B0D',
-            themeSurface: '#121215',
-            themeElevated: '#18181C',
+            themeBlack: '#000000',
+            themeSurface: '#070707',
+            themeElevated: '#0D0D0D',
             themeSand: '#D8CBB3',
             themeSandHover: '#E6DCC8',
             themeGrey: '#A1A1AA',
@@ -139,11 +139,11 @@
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Custom Design System (Matte Black #0B0B0D + Warm Sand #D8CBB3) -->
+  <!-- Custom Design System (Matte Black #000000 + Warm Sand #D8CBB3) -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 
-<body id="top" class="bg-[#0B0B0D] text-[#A1A1AA] antialiased selection:bg-[#D8CBB3] selection:text-[#0B0B0D] relative min-h-screen">
+<body id="top" class="bg-[#000000] text-[#A1A1AA] antialiased selection:bg-[#D8CBB3] selection:text-[#000000] relative min-h-screen">
 
   <!-- Subtle Radial Engineering Grid Backdrop -->
   <div class="engineering-grid-bg"></div>
@@ -162,7 +162,7 @@
       
       <!-- Left: Minimal SP Monogram + Name -->
       <a href="#top" class="flex items-center gap-3 group shrink-0" aria-label="Shubham Pawar - Back to top">
-        <div class="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center font-mono font-black text-[#0B0B0D] text-xs group-hover:scale-105 transition-transform shrink-0 shadow-sm">
+        <div class="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center font-mono font-black text-[#000000] text-xs group-hover:scale-105 transition-transform shrink-0 shadow-sm">
           SP
         </div>
         <span class="font-bold text-white tracking-tight text-sm sm:text-base whitespace-nowrap">Shubham Pawar</span>
@@ -375,7 +375,7 @@
       
       <!-- Left: Identity & Shortcut Hint -->
       <div class="flex items-center gap-3 text-center sm:text-left">
-        <div class="w-6 h-6 rounded bg-[var(--accent)] text-[#0B0B0D] font-black flex items-center justify-center text-[10px]">
+        <div class="w-6 h-6 rounded bg-[var(--accent)] text-[#000000] font-black flex items-center justify-center text-[10px]">
           SP
         </div>
         <div>
@@ -413,8 +413,8 @@
 
   <!-- Architecture Spec Drawer -->
   <div id="architecture-drawer" class="fixed inset-0 z-50 spec-drawer-backdrop hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
-    <div class="spec-drawer-panel w-full max-w-3xl rounded-2xl flex flex-col max-h-[92vh] overflow-hidden bg-[#121215] border border-white/10">
-      <div class="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#151519]">
+    <div class="spec-drawer-panel w-full max-w-3xl rounded-2xl flex flex-col max-h-[92vh] overflow-hidden bg-[#070707] border border-white/10">
+      <div class="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#0A0A0A]">
         <div class="flex items-center gap-2">
           <i data-lucide="terminal" class="w-4 h-4 text-[var(--accent)]"></i>
           <span class="font-mono text-xs font-bold text-white uppercase tracking-wider">Architecture Spec &amp; Verification</span>
@@ -423,7 +423,7 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="spec-drawer-content" class="p-6 sm:p-8 overflow-y-auto space-y-6 bg-[#121215]">
+      <div id="spec-drawer-content" class="p-6 sm:p-8 overflow-y-auto space-y-6 bg-[#070707]">
         <!-- Injected dynamically by openSpecDrawer() in main.js -->
       </div>
     </div>
@@ -431,7 +431,7 @@
 
   <!-- Command Palette (⌘K) Modal -->
   <div id="cmd-modal" class="fixed inset-0 z-50 cmd-modal-backdrop hidden items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="cmd-modal-box w-full max-w-lg rounded-2xl overflow-hidden flex flex-col bg-[#121215] border border-white/10">
+    <div class="cmd-modal-box w-full max-w-lg rounded-2xl overflow-hidden flex flex-col bg-[#070707] border border-white/10">
       <div class="p-4 border-b border-white/[0.08] flex items-center gap-3">
         <i data-lucide="search" class="w-4 h-4 text-[var(--accent)] shrink-0"></i>
         <input 
@@ -446,7 +446,7 @@
       <div id="cmd-items-list" class="max-h-80 overflow-y-auto p-2 space-y-1">
         <!-- Rendered by setupCommandPalette() in main.js -->
       </div>
-      <div class="p-3 bg-[#08080A] border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-[#71717A]">
+      <div class="p-3 bg-[#000000] border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-[#71717A]">
         <span>Navigate <kbd class="kbd-badge">↑</kbd> <kbd class="kbd-badge">↓</kbd></span>
         <span>Select <kbd class="kbd-badge">↵</kbd></span>
         <span>Close <kbd class="kbd-badge">ESC</kbd></span>
@@ -456,8 +456,8 @@
 
   <!-- Executive Dossier Modal -->
   <div id="deck-modal" class="fixed inset-0 z-50 cmd-modal-backdrop hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
-    <div class="cmd-modal-box w-full max-w-3xl rounded-2xl flex flex-col max-h-[90vh] overflow-hidden bg-[#121215] border border-white/10">
-      <div class="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#151519]">
+    <div class="cmd-modal-box w-full max-w-3xl rounded-2xl flex flex-col max-h-[90vh] overflow-hidden bg-[#070707] border border-white/10">
+      <div class="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#0A0A0A]">
         <div class="flex items-center gap-2">
           <i data-lucide="presentation" class="w-4 h-4 text-[var(--accent)]"></i>
           <span class="font-mono text-xs font-bold text-white uppercase tracking-wider">Executive Presentation Dossier</span>
@@ -469,13 +469,13 @@
           </button>
         </div>
       </div>
-      <div class="w-full bg-[#08080A] h-1 overflow-hidden">
+      <div class="w-full bg-[#000000] h-1 overflow-hidden">
         <div id="slide-progress-bar" class="bg-[var(--accent)] h-full transition-all duration-300" style="width: 20%"></div>
       </div>
-      <div id="deck-slide-content" class="p-6 sm:p-8 flex-1 overflow-y-auto min-h-[300px] bg-[#121215]">
+      <div id="deck-slide-content" class="p-6 sm:p-8 flex-1 overflow-y-auto min-h-[300px] bg-[#070707]">
         <!-- Injected by main.js -->
       </div>
-      <div class="p-4 border-t border-white/[0.08] flex items-center justify-between bg-[#151519]">
+      <div class="p-4 border-t border-white/[0.08] flex items-center justify-between bg-[#0A0A0A]">
         <button id="prev-slide-btn" class="btn-ghost text-xs py-1.5 px-3 inline-flex items-center gap-1">
           <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
           <span>Previous</span>
@@ -491,8 +491,8 @@
 
   <!-- Direct Contact Modal -->
   <div id="contact-modal" class="fixed inset-0 z-50 cmd-modal-backdrop hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true">
-    <div class="cmd-modal-box w-full max-w-md rounded-2xl flex flex-col max-h-[90vh] overflow-hidden bg-[#121215] border border-white/10">
-      <div class="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#151519]">
+    <div class="cmd-modal-box w-full max-w-md rounded-2xl flex flex-col max-h-[90vh] overflow-hidden bg-[#070707] border border-white/10">
+      <div class="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#0A0A0A]">
         <div class="flex items-center gap-2">
           <i data-lucide="mail" class="w-4 h-4 text-[var(--accent)]"></i>
           <span class="font-mono text-xs font-bold text-white uppercase tracking-wider">Connect with Shubham Pawar</span>
@@ -508,7 +508,7 @@
         </p>
 
         <div class="space-y-2">
-          <button data-copy-email class="w-full p-3 rounded-xl bg-[#08080A] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group">
+          <button data-copy-email class="w-full p-3 rounded-xl bg-[#000000] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group">
             <div class="flex items-center gap-3">
               <i data-lucide="mail" class="w-4 h-4 text-[var(--accent)]"></i>
               <div>
@@ -519,7 +519,7 @@
             <span class="text-[10px] font-mono text-[var(--accent)] opacity-0 group-hover:opacity-100 transition">COPY</span>
           </button>
 
-          <button data-copy-phone class="w-full p-3 rounded-xl bg-[#08080A] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group">
+          <button data-copy-phone class="w-full p-3 rounded-xl bg-[#000000] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group">
             <div class="flex items-center gap-3">
               <i data-lucide="phone" class="w-4 h-4 text-[var(--accent)]"></i>
               <div>
@@ -530,7 +530,7 @@
             <span class="text-[10px] font-mono text-[var(--accent)] opacity-0 group-hover:opacity-100 transition">COPY</span>
           </button>
 
-          <a href="https://www.linkedin.com/in/shubhampawar-in/" target="_blank" rel="noopener noreferrer" class="w-full p-3 rounded-xl bg-[#08080A] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group block">
+          <a href="https://www.linkedin.com/in/shubhampawar-in/" target="_blank" rel="noopener noreferrer" class="w-full p-3 rounded-xl bg-[#000000] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group block">
             <div class="flex items-center gap-3">
               <i data-lucide="linkedin" class="w-4 h-4 text-[#0A66C2]"></i>
               <div>
@@ -541,7 +541,7 @@
             <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-[#71717A] group-hover:text-white transition"></i>
           </a>
 
-          <a href="https://x.com/builtfor101" target="_blank" rel="noopener noreferrer" class="w-full p-3 rounded-xl bg-[#08080A] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group block">
+          <a href="https://x.com/builtfor101" target="_blank" rel="noopener noreferrer" class="w-full p-3 rounded-xl bg-[#000000] border border-white/[0.08] hover:border-[var(--accent)] transition text-left flex items-center justify-between group block">
             <div class="flex items-center gap-3">
               <span class="font-bold text-xs text-white w-4 text-center">𝕏</span>
               <div>
@@ -557,7 +557,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 hidden max-w-xs p-3.5 rounded-xl minimal-card border border-white/15 bg-[#121215] shadow-2xl flex items-center gap-2.5">
+  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 hidden max-w-xs p-3.5 rounded-xl minimal-card border border-white/15 bg-[#070707] shadow-2xl flex items-center gap-2.5">
     <i data-lucide="check" class="w-4 h-4 text-[var(--accent)] shrink-0"></i>
     <div id="toast-message" class="text-xs text-white font-mono">Action completed.</div>
   </div>

@@ -62,7 +62,7 @@ export async function mountLedgerSimulation(containerId = 'suranyx-ledger-sim') 
       rowsHtml.push(`
         <div class="p-3 sm:p-3.5 rounded-xl border font-mono text-xs transition-all ${
           isValid
-            ? 'bg-[#0E0E12] border-white/[0.08] text-[var(--accent)]'
+            ? 'bg-[#050505] border-white/[0.08] text-[var(--accent)]'
             : 'bg-red-950/20 border-red-500/50 text-red-300 ring-1 ring-red-500/30'
         }">
           <div class="flex items-center justify-between gap-2 mb-2">
@@ -88,7 +88,7 @@ export async function mountLedgerSimulation(containerId = 'suranyx-ledger-sim') 
                   data-idx="${i}"
                   value="${b.amount}"
                   aria-label="Edit amount for ${b.id}"
-                  class="ledger-amt-input w-full bg-[#08080A] border border-white/10 rounded-lg pl-6 pr-2 py-1 text-white font-mono text-xs focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30 transition"
+                  class="ledger-amt-input w-full bg-[#000000] border border-white/10 rounded-lg pl-6 pr-2 py-1 text-white font-mono text-xs focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/30 transition"
                 />
               </div>
             </div>
@@ -125,7 +125,7 @@ export async function mountLedgerSimulation(containerId = 'suranyx-ledger-sim') 
           ${rowsHtml.join('')}
         </div>
 
-        <div class="p-2.5 rounded-lg bg-[#08080A] border border-white/[0.06] text-[11px] font-mono text-[#A1A1AA] flex items-center justify-between">
+        <div class="p-2.5 rounded-lg bg-[#000000] border border-white/[0.06] text-[11px] font-mono text-[#A1A1AA] flex items-center justify-between">
           <span>Formula: <code>SHA256(prev_hash + id + tenant + amount)</code></span>
           <span class="text-[var(--accent)] font-medium">Cryptographic Invariant #01</span>
         </div>
@@ -175,7 +175,7 @@ export function mountInitPlanSimulation(containerId = 'vadhuvar-initplan-sim') {
       <div class="space-y-3 font-mono text-xs">
         <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
           <span class="text-white font-bold">PostgreSQL RLS Execution Optimizer:</span>
-          <div class="flex items-center p-0.5 rounded-full bg-[#08080A] border border-white/10 text-[11px]">
+          <div class="flex items-center p-0.5 rounded-full bg-[#000000] border border-white/10 text-[11px]">
             <button id="mode-naive-btn" class="px-3 py-1 rounded-full transition-all ${
               !isOptimized ? 'bg-red-500/20 text-red-300 font-bold border border-red-500/30' : 'text-[#A1A1AA] hover:text-white'
             }">Naive (auth.uid())</button>
@@ -186,7 +186,7 @@ export function mountInitPlanSimulation(containerId = 'vadhuvar-initplan-sim') {
         </div>
 
         <!-- Latency Visual Meter -->
-        <div class="p-3.5 rounded-xl bg-[#0E0E12] border border-white/[0.06] space-y-2.5">
+        <div class="p-3.5 rounded-xl bg-[#050505] border border-white/[0.06] space-y-2.5">
           <div class="flex items-center justify-between text-xs">
             <span class="text-[#A1A1AA]">Query Latency (50k profiles scanned):</span>
             <span class="font-black text-sm ${isOptimized ? 'text-emerald-400' : 'text-red-400'}">
@@ -194,7 +194,7 @@ export function mountInitPlanSimulation(containerId = 'vadhuvar-initplan-sim') {
             </span>
           </div>
 
-          <div class="w-full bg-[#08080A] h-2.5 rounded-full overflow-hidden p-0.5 border border-white/5">
+          <div class="w-full bg-[#000000] h-2.5 rounded-full overflow-hidden p-0.5 border border-white/5">
             <div
               class="h-full rounded-full transition-all duration-500 ${isOptimized ? 'bg-[var(--accent)]' : 'bg-red-500'}"
               style="width: ${latencyPct}%"
@@ -212,7 +212,7 @@ export function mountInitPlanSimulation(containerId = 'vadhuvar-initplan-sim') {
         </div>
 
         <!-- Explanatory SQL Code Snippet with Copy Button -->
-        <div class="relative p-3 rounded-xl bg-[#08080A] border border-white/[0.06] text-[11px] leading-relaxed group">
+        <div class="relative p-3 rounded-xl bg-[#000000] border border-white/[0.06] text-[11px] leading-relaxed group">
           <pre class="overflow-x-auto text-[#A1A1AA]"><code>${
             isOptimized
               ? `<span class="text-emerald-400 font-bold">-- ⚡ OPTIMIZED: Evaluated ONCE via single-pass InitPlan</span>\nCREATE POLICY feed_read ON profiles FOR SELECT\nUSING (user_id != <span class="bg-[var(--accent)]/15 text-[var(--accent)] px-1 py-0.5 rounded font-bold">(SELECT auth.uid())</span>);`
@@ -273,7 +273,7 @@ export function mountSystemsLab(containerId = 'systems-lab-container') {
             <span class="text-xs font-mono font-bold text-white uppercase tracking-wider">Executable Proof-of-Work</span>
           </div>
 
-          <div class="flex items-center gap-1.5 p-1 rounded-full bg-[#08080A] border border-white/10 self-start sm:self-auto">
+          <div class="flex items-center gap-1.5 p-1 rounded-full bg-[#000000] border border-white/10 self-start sm:self-auto">
             <button id="tab-ledger-btn" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all ${
               activeTab === 'ledger'
                 ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-bold shadow-sm'

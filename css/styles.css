@@ -1,14 +1,14 @@
 /* ==========================================================================
    Shubham Pawar // 4x Founder & Systems Architect
-   Design System: Matte Black (#0B0B0D) + Warm Sand (#D8CBB3)
+   Design System: Pure Matte Black (#000000) + Warm Sand (#D8CBB3)
    High-Craft Founder Portfolio (benchmark: Paco Coursey, Rauno Freiberg, Linear)
    ========================================================================== */
 
 :root {
   /* Strict Palette Tokens */
-  --bg-base: #0B0B0D;              /* Matte Black canvas */
-  --bg-surface: #121215;           /* Card surface */
-  --bg-elevated: #18181C;          /* Card hover & drawers */
+  --bg-base: #000000;              /* Pure Matte Black canvas */
+  --bg-surface: #070707;           /* Matte Black card surface */
+  --bg-elevated: #0D0D0D;          /* Matte Black hover & drawers */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(216, 203, 179, 0.38);
   
@@ -18,7 +18,7 @@
   
   --accent: #D8CBB3;               /* Signature Warm Sand */
   --accent-hover: #E6DCC8;         /* Lighter Warm Sand */
-  --accent-fg: #0B0B0D;            /* Crisp Dark text on Warm Sand fills */
+  --accent-fg: #000000;            /* Crisp Black text on Warm Sand fills */
   --accent-soft: rgba(216, 203, 179, 0.10);
   --accent-glow: rgba(216, 203, 179, 0.28);
 
@@ -28,10 +28,10 @@
 
   /* Compatibility Aliases */
   --bg-primary: var(--bg-base);
-  --bg-secondary: #0F0F12;
+  --bg-secondary: #040404;
   --bg-card: var(--bg-surface);
   --bg-card-hover: var(--bg-elevated);
-  --bg-card-inset: #08080A;
+  --bg-card-inset: #000000;
   --border-hairline: var(--border-subtle);
   --accent-sand: var(--accent);
   --accent-sand-hover: var(--accent-hover);
@@ -176,7 +176,7 @@ section {
 /* Flagship Venture Card */
 .flagship-card {
   position: relative;
-  background: linear-gradient(145deg, #151519 0%, #0E0E11 100%);
+  background: linear-gradient(145deg, #080808 0%, #000000 100%);
   border: 1px solid var(--border-subtle);
   border-radius: 1.25rem;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -229,7 +229,7 @@ section {
 
 /* Minimalist Navbar */
 .minimal-nav {
-  background: rgba(11, 11, 13, 0.92);
+  background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-subtle);
@@ -309,7 +309,7 @@ section {
 /* Clean White Pill Button */
 .btn-white {
   background: #FFFFFF;
-  color: #0B0B0D !important;
+  color: #000000 !important;
   font-weight: 700;
   padding: 8px 18px;
   border-radius: 9999px;
@@ -413,7 +413,7 @@ h1, h2, h3, h4 {
    Hero Interactive Device Mockup
    ========================================================================== */
 .hero-device-wrapper {
-  background: linear-gradient(145deg, #151518 0%, #0E0E11 100%);
+  background: linear-gradient(145deg, #080808 0%, #000000 100%);
   border: 1px solid var(--border-subtle);
   border-radius: 1.5rem;
   padding: 1.25rem;
@@ -426,7 +426,7 @@ h1, h2, h3, h4 {
   width: 100%;
   max-width: 320px;
   margin: 0 auto;
-  background: #09090C;
+  background: #000000;
   border: 2px solid rgba(255, 255, 255, 0.1);
   border-radius: 1.75rem;
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.9);
@@ -435,7 +435,7 @@ h1, h2, h3, h4 {
 }
 
 .hero-phone-screen {
-  background: #09090C;
+  background: #000000;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -447,7 +447,7 @@ h1, h2, h3, h4 {
    Command Palette (⌘K) Modal
    ========================================================================== */
 .cmd-modal-backdrop {
-  background: rgba(11, 11, 13, 0.88);
+  background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
@@ -477,7 +477,7 @@ h1, h2, h3, h4 {
    Interactive Architecture Spec Drawer
    ========================================================================== */
 .spec-drawer-backdrop {
-  background: rgba(11, 11, 13, 0.88);
+  background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: opacity 0.3s ease;
@@ -490,7 +490,7 @@ h1, h2, h3, h4 {
 }
 
 .spec-topology-diagram {
-  background: #08080A;
+  background: #000000;
   border: 1px solid var(--border-subtle);
   border-radius: 0.75rem;
   padding: 1rem;
@@ -528,16 +528,16 @@ h1, h2, h3, h4 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0B0D;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1C1C22;
+  background: #161616;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2D2D36;
+  background: #242424;
 }
 
 .no-scrollbar::-webkit-scrollbar {
