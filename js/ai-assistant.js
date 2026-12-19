@@ -76,7 +76,7 @@ class NeuralAssistant {
       },
       {
         triggers: ["contact", "email", "phone", "reach", "call", "schedule"],
-        response: "Reach Shubham directly via Email at shubhampawar0610@gmail.com, Phone: +91 9623422350, LinkedIn: https://www.linkedin.com/in/shubhampawar-in/, or Twitter DM: @builtfor101.",
+        response: "Reach Shubham directly via Email at pawarshubham.0610@gmail.com, Phone: +918262985095, LinkedIn: https://www.linkedin.com/in/shubhampawar-in/, or Twitter DM: @builtfor101.",
         badge: "Direct Contact"
       },
       {

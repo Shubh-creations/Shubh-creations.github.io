@@ -35,8 +35,8 @@ const SITE_CONFIG = {
       linkedin: "https://www.linkedin.com/in/shubhampawar-in/",
       twitter: "https://x.com/builtfor101",
       twitterHandle: "@builtfor101",
-      email: "shubhampawar0610@gmail.com",
-      phone: "+91 9623422350"
+      email: "pawarshubham.0610@gmail.com",
+      phone: "+918262985095"
     }
   },
 
@@ -605,7 +605,7 @@ private:
       bullets: [
         "GitHub: github.com/Shubh-creations",
         "LinkedIn: linkedin.com/in/shubhampawar-in",
-        "Twitter / X: @builtfor101 | Email: shubhampawar0610@gmail.com"
+        "Twitter / X: @builtfor101 | Email: pawarshubham.0610@gmail.com"
       ]
     }
   ]

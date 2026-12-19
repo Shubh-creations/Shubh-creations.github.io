@@ -22,8 +22,8 @@
   - **X / Twitter:** `@builtfor101` (`https://x.com/builtfor101`)
   - **LinkedIn:** `https://www.linkedin.com/in/shubhampawar-in/`
   - **GitHub:** `https://github.com/Shubh-creations`
-  - **Primary Email:** `shubhampawar0610@gmail.com`
-  - **Direct Line / WhatsApp:** `+91 9623422350`
+  - **Primary Email:** `pawarshubham.0610@gmail.com`
+  - **Direct Line / WhatsApp:** `+918262985095`
 
 ---
 

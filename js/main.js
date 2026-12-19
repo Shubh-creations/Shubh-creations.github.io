@@ -582,8 +582,8 @@
       { title: "Spec: Sarva Flow (DAG Engine)", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("sarva-flow"); } },
       { title: "Spec: Rodimus Tech (Spatial AI)", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("rodimus"); } },
 
-      { title: "Copy Email: shubhampawar0610@gmail.com", section: "Action", shortcut: "COPY", action: function () { copyText("shubhampawar0610@gmail.com", "Email copied."); } },
-      { title: "Copy Phone: +91 9623422350", section: "Action", shortcut: "COPY", action: function () { copyText("+919623422350", "Phone copied."); } },
+      { title: "Copy Email: pawarshubham.0610@gmail.com", section: "Action", shortcut: "COPY", action: function () { copyText("pawarshubham.0610@gmail.com", "Email copied."); } },
+      { title: "Copy Phone: +918262985095", section: "Action", shortcut: "COPY", action: function () { copyText("+918262985095", "Phone copied."); } },
       { title: "Open Executive Founder Dossier", section: "Action", shortcut: "D", action: function () { close(); if (window.openDeckModal) window.openDeckModal(); } },
       { title: "Toggle Tactile Audio SFX", section: "Pref", shortcut: "SFX", action: function () { toggleSoundUI(); } }
     ];
@@ -836,12 +836,12 @@
   function setupCopyButtons() {
     document.querySelectorAll("[data-copy-email]").forEach(function (b) {
       b.addEventListener("click", function () {
-        copyText("shubhampawar0610@gmail.com", "Copied: shubhampawar0610@gmail.com");
+        copyText("pawarshubham.0610@gmail.com", "Copied: pawarshubham.0610@gmail.com");
       });
     });
     document.querySelectorAll("[data-copy-phone]").forEach(function (b) {
       b.addEventListener("click", function () {
-        copyText("+919623422350", "Copied: +91 9623422350");
+        copyText("+918262985095", "Copied: +918262985095");
       });
     });
   }
