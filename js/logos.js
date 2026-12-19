@@ -1,112 +1,344 @@
 /**
- * Shubham Pawar // Portfolio Vector Logo System
- * Clean, lightweight, authentic SVG brand & platform logos
- * Palette: Matte Black (#0B0B0D) + Warm Sand (#D8CBB3)
+ * js/logos.js — Precision Vector Logo System & Bespoke Venture Micro-Graphics
+ * Palette: Pure Matte Black (#000000) + Warm Sand (#D8CBB3)
  */
 
 const LOGOS = {
-  // Brand & Social
-  github: `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>`,
-  
-  linkedin: `<svg class="w-4 h-4 fill-current shrink-0 text-[#0A66C2]" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>`,
-  
-  xTwitter: `<svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+  // Social & Brand
+  github: `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>`,
 
-  // Custom Founder Platforms (Warm Sand Accents)
-  suranyx: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="32" height="32" rx="8" fill="#D8CBB3" fill-opacity="0.12" stroke="#D8CBB3" stroke-width="1.5"/>
-    <path d="M8 16L13 21L24 10" stroke="#D8CBB3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="24" cy="10" r="2.5" fill="#D8CBB3"/>
+  linkedin: `<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>`,
+
+  xTwitter: `<svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+
+  // Venture & Organization Marks (Cohesive Warm Sand / Machined Black)
+  suranyx: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.38" stroke-width="1.2"/>
+    <path d="M9 19.5L13.8 14.7L17.4 18.2L23 11.5" stroke="#D8CBB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23" cy="11.5" r="2.2" fill="#E9DFCC"/>
+    <path d="M9 23H23" stroke="#D8CBB3" stroke-opacity="0.28" stroke-width="1" stroke-linecap="round"/>
   </svg>`,
 
-  vadhuVar: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="32" height="32" rx="8" fill="#D8CBB3" fill-opacity="0.12" stroke="#D8CBB3" stroke-width="1.5"/>
-    <path d="M12 16C12 13.79 13.79 12 16 12C18.21 12 20 13.79 20 16C20 18.21 18.21 20 16 20C13.79 20 12 18.21 12 16Z" stroke="#D8CBB3" stroke-width="2"/>
-    <path d="M9 16C9 12.13 12.13 9 16 9C19.87 9 23 12.13 23 16C23 19.87 19.87 23 16 23" stroke="#E6DCC8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2"/>
+  vadhuVar: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="13.2" cy="16" r="5.2" stroke="#D8CBB3" stroke-width="1.75"/>
+    <circle cx="18.8" cy="16" r="5.2" stroke="#E9DFCC" stroke-opacity="0.72" stroke-width="1.75"/>
   </svg>`,
 
-  rodimus: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="32" height="32" rx="8" fill="#D8CBB3" fill-opacity="0.12" stroke="#D8CBB3" stroke-width="1.5"/>
-    <path d="M16 8L24 13V19L16 24L8 19V13L16 8Z" stroke="#D8CBB3" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="16" cy="16" r="2.5" fill="#E6DCC8"/>
+  cuas: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="7.5" stroke="#D8CBB3" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="3.4" stroke="#D8CBB3" stroke-width="1.4"/>
+    <path d="M16 6V10M16 22V26M6 16H10M22 16H26" stroke="#D8CBB3" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="20.5" cy="11.5" r="1.6" fill="#E9DFCC"/>
   </svg>`,
 
-  supercare: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="32" height="32" rx="8" fill="#D8CBB3" fill-opacity="0.12" stroke="#D8CBB3" stroke-width="1.5"/>
-    <path d="M16 9V23M9 16H23" stroke="#D8CBB3" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="16" cy="16" r="3" fill="#E6DCC8"/>
+  "ai-shorts-factory": `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.38" stroke-width="1.2"/>
+    <rect x="8.5" y="9" width="15" height="14" rx="2.5" stroke="#D8CBB3" stroke-opacity="0.55" stroke-width="1.4"/>
+    <path d="M14 13.2L19.5 16L14 18.8V13.2Z" fill="#D8CBB3"/>
   </svg>`,
 
-  postman: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="32" height="32" rx="8" fill="#FF6C37" fill-opacity="0.15" stroke="#FF6C37" stroke-width="1.5"/>
-    <path d="M16 7L24 13L16 19L8 13L16 7Z" fill="#FF6C37"/>
-    <path d="M8 13V19L16 25V19L8 13Z" fill="#FF6C37" fill-opacity="0.7"/>
-    <path d="M24 13V19L16 25V19L24 13Z" fill="#FF6C37" fill-opacity="0.5"/>
+  "sarva-flow": `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="9.5" cy="16" r="2.2" fill="#D8CBB3"/>
+    <circle cx="22.5" cy="10.5" r="2.2" stroke="#D8CBB3" stroke-width="1.5"/>
+    <circle cx="22.5" cy="21.5" r="2.2" stroke="#D8CBB3" stroke-width="1.5"/>
+    <path d="M11.6 15L20.4 11.4M11.6 17L20.4 20.6" stroke="#D8CBB3" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>
   </svg>`,
 
-  dypatil: `<svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="32" height="32" rx="8" fill="#D8CBB3" fill-opacity="0.15" stroke="#D8CBB3" stroke-width="1.5"/>
-    <path d="M16 8L8 13L16 18L24 13L16 8Z" stroke="#D8CBB3" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M11 15V21C11 23 13.5 24 16 24C18.5 24 21 23 21 21V15" stroke="#D8CBB3" stroke-width="1.8"/>
+  rodimus: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.38" stroke-width="1.2"/>
+    <path d="M16 7.8L23.2 12V20L16 24.2L8.8 20V12L16 7.8Z" stroke="#D8CBB3" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16 16L23.2 12M16 16L8.8 12M16 16V24.2" stroke="#D8CBB3" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="2" fill="#E9DFCC"/>
   </svg>`,
 
-  // Core Tech Stack Logos
-  python: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.006 2.752h5.814v.825H3.885S0 5.762 0 11.884c0 6.12 3.398 5.908 3.398 5.908h2.03v-2.857s-.109-3.398 3.344-3.398h5.762s3.236.052 3.236-3.183V2.656S18.246 0 11.914 0zm-3.29 1.696a1.01 1.01 0 11.002 2.02 1.01 1.01 0 01-.002-2.02zM12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.006-2.752H11.98v-.825h8.135s3.885.471 3.885-5.65c0-6.123-3.398-5.91-3.398-5.91h-2.03v2.856s.109 3.399-3.344 3.399H9.465s-3.236-.053-3.236 3.182v5.702S5.754 24 12.086 24zm3.29-1.696a1.01 1.01 0 11-.002-2.02 1.01 1.01 0 01.002 2.02z" fill="#3776AB"/></svg>`,
+  supercare: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.38" stroke-width="1.2"/>
+    <path d="M16 10V22M10 16H22" stroke="#D8CBB3" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
 
-  pytorch: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.754 0L11.51 1.258l4.383 4.43a8.887 8.887 0 012.33 3.916 9.07 9.07 0 01-3.882 10.748 8.927 8.927 0 01-11.378-1.57A8.995 8.995 0 011.5 8.358a9.076 9.076 0 015.65-8.083l-.707 1.666a7.272 7.272 0 00-4.526 6.478 7.207 7.207 0 001.171 8.36 7.152 7.152 0 009.116 1.259 7.266 7.266 0 003.11-8.611 7.123 7.123 0 00-1.868-3.137L9.948 2.84 8.705 4.099l4.05 4.091-2.482 2.509a2.71 2.71 0 00-.787 1.916 2.74 2.74 0 002.714 2.745 2.71 2.71 0 001.915-.795l2.49-2.517-3.85-3.89z" fill="#EE4C2C"/></svg>`,
+  postman: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.32" stroke-width="1.2"/>
+    <path d="M16 8L23.5 12.6L16 17.2L8.5 12.6L16 8Z" fill="#D8CBB3"/>
+    <path d="M8.5 12.6V19.4L16 24V17.2L8.5 12.6Z" fill="#D8CBB3" fill-opacity="0.58"/>
+    <path d="M23.5 12.6V19.4L16 24V17.2L23.5 12.6Z" fill="#D8CBB3" fill-opacity="0.35"/>
+  </svg>`,
 
-  fastapi: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" fill="#009688"/></svg>`,
-
-  postgresql: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.968 0C5.358 0 0 5.358 0 11.968c0 6.61 5.358 11.968 11.968 11.968 6.61 0 11.968-5.358 11.968-11.968C23.936 5.358 18.578 0 11.968 0zm6.918 17.514c-.378.182-1.006.33-1.66.33-2.127 0-3.31-1.248-3.31-3.418v-4.94h-1.636V7.47h1.636V4.992l2.002-.603v3.08h2.968v2.016h-2.968v4.615c0 1.23.593 1.83 1.628 1.83.472 0 .847-.077 1.09-.165v1.746z" fill="#4169E1"/></svg>`,
-
-  supabase: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.362 9.354H12V.396a.396.396 0 00-.716-.247L2.456 12.39a.396.396 0 00.321.637H12v8.958a.396.396 0 00.716.247l8.828-12.241a.396.396 0 00-.182-.637z" fill="#3ECF8E"/></svg>`,
-
-  react: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 9.387c1.443 0 2.613 1.17 2.613 2.613s-1.17 2.613-2.613 2.613c-1.443 0-2.613-1.17-2.613-2.613S10.557 9.387 12 9.387zm0-9.387c2.316 0 4.545.342 6.545.975 1.547.49 2.825 1.218 3.754 2.147.93.93 1.657 2.207 2.147 3.754.633 2 .975 4.229.975 6.545s-.342 4.545-.975 6.545c-.49 1.547-1.218 2.825-2.147 3.754-.93.93-2.207 1.657-3.754 2.147-2 .633-4.229.975-6.545.975s-4.545-.342-6.545-.975c-1.547-.49-2.825-1.218-3.754-2.147-.93-.93-1.657-2.207-2.147-3.754C.342 16.545 0 14.316 0 12s.342-4.545.975-6.545c.49-1.547 1.218-2.825 2.147-3.754.93-.93 2.207-1.657 3.754-2.147C7.455.342 9.684 0 12 0z" fill="#61DAFB"/></svg>`,
-
-  typescript: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#3178C6"/><path d="M14.5 10.5v1.8h2.3v6.7h2.2v-6.7h2.3v-1.8h-6.8zm-9.5 5.5c.5.8 1.4 1.3 2.4 1.3 1.3 0 2.1-.7 2.1-1.7 0-1.1-.8-1.5-2.2-2.1-1.7-.7-2.8-1.5-2.8-3.2 0-1.8 1.4-3.1 3.5-3.1 1.5 0 2.6.5 3.3 1.6l-1.6 1.1c-.4-.6-1-1-1.7-1-.9 0-1.4.5-1.4 1.2 0 .8.6 1.2 1.9 1.7 1.9.8 3.1 1.6 3.1 3.5 0 2-1.6 3.3-4.1 3.3-1.8 0-3.1-.7-3.9-2l1.4-1.6z" fill="#FFF"/></svg>`,
-
-  docker: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.186.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m-2.954 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.145a.185.185 0 00-.185.185v1.887c0 .102.083.186.185.186m5.884 2.714h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186H8.1a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186H5.145a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185M23.77 9.94c-.452-.303-1.424-.46-2.502-.4-1.026.06-1.92.366-2.61.94-.486.404-.798.887-.96 1.433-.314-.07-.63-.11-.95-.11H1.5c-.32 0-.635.04-.95.11-.295 1.05-.295 2.215 0 3.265.55 1.95 2.11 3.55 4.15 4.28 2.04.73 4.31.73 6.35 0 2.04-.73 3.6-2.33 4.15-4.28.16-.546.16-1.12 0-1.666.66-.54 1.5-.82 2.37-.82.26 0 .52.03.77.08.3-.39.73-.67 1.23-.83z" fill="#2496ED"/></svg>`,
-
-  linux: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.012 0c-3.13 0-5.32 2.2-5.32 5.56 0 1.25.32 2.78.89 4.13C6.312 10.74 5 12.35 5 15.22c0 2.93 1.97 4.9 4.94 4.9 1.14 0 2.1-.31 2.87-.78.78.47 1.74.78 2.88.78 2.97 0 4.94-1.97 4.94-4.9 0-2.87-1.31-4.48-2.58-5.53.57-1.35.89-2.88.89-4.13 0-3.36-2.19-5.56-5.32-5.56h-.61zm-1.8 4.75a.94.94 0 110 1.88.94.94 0 010-1.88zm3.6 0a.94.94 0 110 1.88.94.94 0 010-1.88zM12 7.8c1.3 0 2.1.8 2.1 1.7 0 1.2-1.3 1.8-2.1 1.8s-2.1-.6-2.1-1.8c0-.9.8-1.7 2.1-1.7z" fill="#FCC624"/></svg>`,
-
-  vercel: `<svg class="w-3.5 h-3.5 shrink-0 fill-current text-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 1L24 22H0L12 1Z"/></svg>`,
-
-  tailwind: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.336 6.182 14.975 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.336 13.382 8.975 12 6.001 12z" fill="#38BDF8"/></svg>`,
-
-  nvidia: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.747 18.895v-2.078c.883.336 1.834.507 2.853.507 2.378 0 3.737-.951 3.737-2.65 0-3.907-5.912-2.31-5.912-6.184 0-2.378 1.903-4.043 4.858-4.043 1.087 0 2.106.204 2.922.544l-.612 2.072a7.11 7.11 0 00-2.378-.442c-1.699 0-2.582.747-2.582 1.835 0 3.533 5.912 2.106 5.912 6.183 0 2.515-1.97 4.248-5.3 4.248-1.325 0-2.548-.272-3.498-.792z" fill="#76B900"/></svg>`,
-
-  opencv: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="6" r="4.5" fill="#EE2C2C"/><circle cx="5.5" cy="17" r="4.5" fill="#4B82F6"/><circle cx="18.5" cy="17" r="4.5" fill="#22C55E"/></svg>`
+  dypatil: `<svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" fill="#050505" stroke="#D8CBB3" stroke-opacity="0.32" stroke-width="1.2"/>
+    <path d="M16 9L7.5 13.5L16 18L24.5 13.5L16 9Z" stroke="#D8CBB3" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M11.2 15.8V20.5C11.2 22.1 13.3 23.2 16 23.2C18.7 23.2 20.8 22.1 20.8 20.5V15.8" stroke="#D8CBB3" stroke-width="1.5"/>
+  </svg>`
 };
 
-/**
- * Returns matching SVG logo or fallback icon
- */
-function getTechLogo(name) {
-  const n = (name || "").toLowerCase();
-  if (n.includes("python")) return LOGOS.python;
-  if (n.includes("pytorch") || n.includes("torchscript")) return LOGOS.pytorch;
-  if (n.includes("fastapi")) return LOGOS.fastapi;
-  if (n.includes("postgres")) return LOGOS.postgresql;
-  if (n.includes("supabase")) return LOGOS.supabase;
-  if (n.includes("react") || n.includes("next")) return LOGOS.react;
-  if (n.includes("typescript")) return LOGOS.typescript;
-  if (n.includes("docker")) return LOGOS.docker;
-  if (n.includes("linux") || n.includes("posix") || n.includes("shell")) return LOGOS.linux;
-  if (n.includes("vercel")) return LOGOS.vercel;
-  if (n.includes("tailwind")) return LOGOS.tailwind;
-  if (n.includes("cuda") || n.includes("nvidia") || n.includes("jetson")) return LOGOS.nvidia;
-  if (n.includes("opencv") || n.includes("vision")) return LOGOS.opencv;
-  if (n.includes("suranyx")) return LOGOS.suranyx;
-  if (n.includes("vadhu") || n.includes("vv")) return LOGOS.vadhuVar;
-  if (n.includes("rodimus")) return LOGOS.rodimus;
-  return `<span class="w-2.5 h-2.5 rounded-full bg-[#D8CBB3]"></span>`;
+/* ==========================================================================
+   Bespoke Architectural Micro-Graphics for Every Bento Venture Card
+   ========================================================================== */
+const VENTURE_GRAPHICS = {
+  // 1. Suranyx — Cash Runway Spline + Hash-Chained Ledger Blocks
+  suranyx: `
+    <div class="card-visual-stage h-44 sm:h-48 p-4 flex flex-col justify-between">
+      <div class="relative z-10 flex items-center justify-between text-[10px] font-mono">
+        <span class="text-[#71717A] tracking-wider uppercase">RUNWAY &amp; AUDIT LEDGER</span>
+        <span class="inline-flex items-center gap-1.5 text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>CHAIN OK</span>
+        </span>
+      </div>
+
+      <svg class="relative z-10 w-full h-24 overflow-visible" viewBox="0 0 420 96" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sxArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D8CBB3" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#D8CBB3" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 72 L420 72" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+        <path d="M0 40 L420 40" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+        <path d="M0 76 C55 70, 82 54, 130 58 C178 62, 205 32, 260 35 C315 38, 355 18, 420 14 L420 96 L0 96 Z" fill="url(#sxArea)"/>
+        <path class="anim-spark-trace" d="M0 76 C55 70, 82 54, 130 58 C178 62, 205 32, 260 35 C315 38, 355 18, 420 14" stroke="#D8CBB3" stroke-width="2" stroke-linecap="round"/>
+        <circle class="anim-node-ping" cx="260" cy="35" r="7" fill="#D8CBB3" fill-opacity="0.18"/>
+        <circle cx="260" cy="35" r="3" fill="#E9DFCC"/>
+        <line x1="260" y1="35" x2="260" y2="90" stroke="#D8CBB3" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+        <rect x="270" y="14" width="96" height="20" rx="5" fill="#050505" stroke="rgba(216,203,179,0.35)"/>
+        <text x="278" y="27" fill="#E9DFCC" font-family="JetBrains Mono, monospace" font-size="9">RLS ISOLATED</text>
+      </svg>
+
+      <div class="relative z-10 grid grid-cols-3 gap-2 text-[9px] font-mono">
+        <div class="px-2 py-1.5 rounded-md bg-white/[0.025] border border-white/[0.07] flex items-center justify-between">
+          <span class="text-[#71717A]">TX-091</span>
+          <span class="text-[#D8CBB3]">a4f9…</span>
+        </div>
+        <div class="px-2 py-1.5 rounded-md bg-white/[0.025] border border-white/[0.07] flex items-center justify-between">
+          <span class="text-[#71717A]">TX-092</span>
+          <span class="text-[#D8CBB3]">7c2e…</span>
+        </div>
+        <div class="px-2 py-1.5 rounded-md bg-[#D8CBB3]/[0.07] border border-[#D8CBB3]/30 flex items-center justify-between">
+          <span class="text-[#E9DFCC]">TX-093</span>
+          <span class="text-emerald-400">✓ SHA</span>
+        </div>
+      </div>
+    </div>
+  `,
+
+  // 2. Vadhu-Var — Trilingual Pill Stack & B-Tree InitPlan Probe
+  "vadhu-var": `
+    <div class="card-visual-stage h-44 sm:h-48 p-4 flex flex-col justify-between">
+      <div class="relative z-10 flex items-center justify-between text-[10px] font-mono">
+        <span class="text-[#71717A] tracking-wider uppercase">INITPLAN B-TREE</span>
+        <span class="text-[#D8CBB3]">&lt;0.42 ms</span>
+      </div>
+
+      <svg class="relative z-10 w-full h-24" viewBox="0 0 320 96" fill="none" aria-hidden="true">
+        <!-- Edges -->
+        <path d="M160 22 L80 54" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <path d="M160 22 L240 54" stroke="#D8CBB3" stroke-opacity="0.7" stroke-width="1.4" class="anim-dash-flow"/>
+        <path d="M240 54 L196 82" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+        <path d="M240 54 L284 82" stroke="#D8CBB3" stroke-opacity="0.85" stroke-width="1.5" class="anim-dash-flow-fast"/>
+        <!-- Root -->
+        <rect x="112" y="6" width="96" height="22" rx="6" fill="#0A0A0A" stroke="rgba(216,203,179,0.5)"/>
+        <text x="160" y="20" text-anchor="middle" fill="#E9DFCC" font-family="JetBrains Mono, monospace" font-size="8.5">SELECT auth.uid()</text>
+        <!-- Children -->
+        <rect x="44" y="46" width="72" height="18" rx="5" fill="#050505" stroke="rgba(255,255,255,0.10)"/>
+        <text x="80" y="58" text-anchor="middle" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8">skip 49k</text>
+        <rect x="200" y="46" width="80" height="18" rx="5" fill="#050505" stroke="rgba(216,203,179,0.4)"/>
+        <text x="240" y="58" text-anchor="middle" fill="#D8CBB3" font-family="JetBrains Mono, monospace" font-size="8">idx_profiles</text>
+        <!-- Leaves -->
+        <circle cx="196" cy="84" r="4" fill="#1A1A1A" stroke="rgba(255,255,255,0.18)"/>
+        <circle class="anim-node-ping" cx="284" cy="84" r="7" fill="#10B981" fill-opacity="0.2"/>
+        <circle cx="284" cy="84" r="3.5" fill="#10B981"/>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between gap-2 text-[10px] font-mono">
+        <div class="flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded bg-[#D8CBB3]/12 border border-[#D8CBB3]/30 text-[#E9DFCC]">EN</span>
+          <span class="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.08] text-[#A1A1AA]">मराठी</span>
+          <span class="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.08] text-[#A1A1AA]">हिन्दी</span>
+        </div>
+        <span class="text-[#71717A] text-[9px]">ACID RPC</span>
+      </div>
+    </div>
+  `,
+
+  // 3. CUAS — Polar Tactical Radar HUD
+  cuas: `
+    <div class="card-visual-stage h-36 p-3.5 flex items-center justify-between gap-3">
+      <svg class="relative z-10 w-28 h-28 shrink-0" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="radarCone" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D8CBB3" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#D8CBB3" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="50" stroke="rgba(216,203,179,0.22)" stroke-width="0.9"/>
+        <circle cx="60" cy="60" r="34" stroke="rgba(255,255,255,0.09)" stroke-width="0.8" stroke-dasharray="2 3"/>
+        <circle cx="60" cy="60" r="18" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+        <line x1="60" y1="6" x2="60" y2="114" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+        <line x1="6" y1="60" x2="114" y2="60" stroke="rgba(255,255,255,0.07)" stroke-width="0.8"/>
+        <g class="anim-radar-sweep">
+          <path d="M60 60 L60 10 A50 50 0 0 1 102 33 Z" fill="url(#radarCone)"/>
+          <line x1="60" y1="60" x2="60" y2="10" stroke="#D8CBB3" stroke-width="1.2"/>
+        </g>
+        <circle class="anim-node-ping" cx="84" cy="38" r="6" fill="#D8CBB3" fill-opacity="0.22"/>
+        <circle cx="84" cy="38" r="2.2" fill="#E9DFCC"/>
+        <rect x="78" y="32" width="12" height="12" stroke="#D8CBB3" stroke-opacity="0.65" stroke-width="0.8"/>
+        <circle cx="60" cy="60" r="2" fill="#D8CBB3"/>
+      </svg>
+
+      <div class="relative z-10 flex-1 min-w-0 font-mono space-y-2 text-[10px]">
+        <div>
+          <div class="text-[#71717A] text-[9px]">MAP@0.5</div>
+          <div class="text-white font-bold text-sm">92.4%</div>
+        </div>
+        <div>
+          <div class="text-[#71717A] text-[9px]">LOOP</div>
+          <div class="text-[#D8CBB3] font-bold">&lt;100 ms</div>
+        </div>
+        <div class="text-[8.5px] text-[#71717A] truncate">AZ 042° · RF+EO/IR</div>
+      </div>
+    </div>
+  `,
+
+  // 4. AI-Shorts-Factory — Multi-Track Media Pipeline Timeline
+  "ai-shorts-factory": `
+    <div class="card-visual-stage h-36 p-3.5 flex flex-col justify-between">
+      <div class="relative z-10 flex items-center justify-between text-[9px] font-mono">
+        <span class="text-[#71717A] uppercase tracking-wider">NVENC PIPELINE</span>
+        <span class="text-[#D8CBB3]">5x RT</span>
+      </div>
+
+      <svg class="relative z-10 w-full h-20" viewBox="0 0 260 72" fill="none" aria-hidden="true">
+        <!-- Audio Waveform Track -->
+        <rect x="4" y="6" width="252" height="16" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)"/>
+        ${Array.from({ length: 28 }, (_, i) => {
+          const h = 4 + ((i * 7 + 3) % 10);
+          const delay = (i * 0.08).toFixed(2);
+          return `<rect class="anim-eq" style="animation-delay:${delay}s" x="${10 + i * 8.6}" y="${14 - h / 2}" width="3" height="${h}" rx="1.5" fill="#D8CBB3" fill-opacity="${i % 3 === 0 ? '0.85' : '0.38'}"/>`;
+        }).join("")}
+
+        <!-- Subtitle Segments Track -->
+        <rect x="4" y="28" width="76" height="14" rx="3" fill="rgba(216,203,179,0.14)" stroke="rgba(216,203,179,0.32)"/>
+        <rect x="86" y="28" width="92" height="14" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)"/>
+        <rect x="184" y="28" width="72" height="14" rx="3" fill="rgba(216,203,179,0.10)" stroke="rgba(216,203,179,0.22)"/>
+
+        <!-- Render Track -->
+        <rect x="4" y="48" width="252" height="14" rx="3" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+        <rect x="4" y="48" width="188" height="14" rx="3" fill="rgba(216,203,179,0.22)"/>
+
+        <!-- Gliding Playhead -->
+        <g class="anim-playhead">
+          <line x1="20" y1="0" x2="20" y2="70" stroke="#E9DFCC" stroke-width="1.3"/>
+          <polygon points="16,0 24,0 20,6" fill="#E9DFCC"/>
+        </g>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between text-[9px] font-mono text-[#71717A]">
+        <span>00:00.0</span>
+        <span class="text-[#D8CBB3]">WHISPER → H.264</span>
+        <span>00:58.4</span>
+      </div>
+    </div>
+  `,
+
+  // 5. Sarva Flow — Distributed DAG Node Graph
+  "sarva-flow": `
+    <div class="card-visual-stage h-36 p-3.5 flex flex-col justify-between">
+      <div class="relative z-10 flex items-center justify-between text-[9px] font-mono">
+        <span class="text-[#71717A] uppercase tracking-wider">DAG ORCHESTRATOR</span>
+        <span class="text-[#D8CBB3]">IDEMPOTENT</span>
+      </div>
+
+      <svg class="relative z-10 w-full h-20" viewBox="0 0 260 72" fill="none" aria-hidden="true">
+        <path class="anim-dash-flow" d="M38 36 C70 36, 72 16, 108 16" stroke="#D8CBB3" stroke-opacity="0.65" stroke-width="1.3"/>
+        <path class="anim-dash-flow" d="M38 36 C70 36, 72 56, 108 56" stroke="#D8CBB3" stroke-opacity="0.45" stroke-width="1.2"/>
+        <path class="anim-dash-flow-fast" d="M148 16 C180 16, 182 36, 214 36" stroke="#E9DFCC" stroke-opacity="0.8" stroke-width="1.4"/>
+        <path class="anim-dash-flow" d="M148 56 C180 56, 182 36, 214 36" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+
+        <rect x="8" y="24" width="32" height="24" rx="6" fill="#0A0A0A" stroke="rgba(216,203,179,0.5)"/>
+        <circle cx="24" cy="36" r="3" fill="#E9DFCC"/>
+
+        <rect x="108" y="5" width="42" height="22" rx="6" fill="#0A0A0A" stroke="rgba(216,203,179,0.4)"/>
+        <text x="129" y="19" text-anchor="middle" fill="#D8CBB3" font-family="JetBrains Mono, monospace" font-size="7.5">STEP A</text>
+
+        <rect x="108" y="45" width="42" height="22" rx="6" fill="#0A0A0A" stroke="rgba(255,255,255,0.16)"/>
+        <text x="129" y="59" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="7.5">STEP B</text>
+
+        <rect x="214" y="24" width="38" height="24" rx="6" fill="#D8CBB3" fill-opacity="0.14" stroke="#D8CBB3"/>
+        <text x="233" y="39" text-anchor="middle" fill="#E9DFCC" font-family="JetBrains Mono, monospace" font-size="7.5">SYNC</text>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between text-[9px] font-mono text-[#71717A]">
+        <span>KAHN SORT</span>
+        <span class="text-[#D8CBB3]">REDIS LEASE · 60s</span>
+      </div>
+    </div>
+  `,
+
+  // 6. Rodimus Tech — Wide Isometric 3D Spatial LiDAR Point Cloud Wireframe
+  rodimus: `
+    <div class="card-visual-stage h-48 sm:h-52 w-full p-4 flex flex-col justify-between">
+      <div class="relative z-10 flex items-center justify-between text-[10px] font-mono">
+        <span class="text-[#71717A] tracking-wider uppercase">SPATIAL OCCUPANCY GRID · 2CM VOXEL</span>
+        <span class="text-[#D8CBB3]">SUB-50MS</span>
+      </div>
+
+      <svg class="relative z-10 w-full h-36" viewBox="0 0 540 130" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="lidarFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#D8CBB3" stop-opacity="0.05"/>
+            <stop offset="50%" stop-color="#D8CBB3" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#D8CBB3" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <!-- Isometric Perspective Terrain Ridges -->
+        <path d="M20 108 L150 64 L270 78 L390 52 L520 96" stroke="url(#lidarFade)" stroke-width="1"/>
+        <path d="M40 94 L160 52 L270 64 L385 40 L500 84" stroke="url(#lidarFade)" stroke-width="1"/>
+        <path d="M70 80 L175 40 L270 50 L375 28 L470 70" stroke="url(#lidarFade)" stroke-width="0.9"/>
+        <path d="M105 118 L270 28 L435 118" stroke="rgba(255,255,255,0.06)" stroke-width="0.9"/>
+        <path d="M165 120 L270 28 L375 120" stroke="rgba(255,255,255,0.06)" stroke-width="0.9"/>
+        <path d="M225 122 L270 28 L315 122" stroke="rgba(255,255,255,0.06)" stroke-width="0.9"/>
+
+        <!-- Floating 3D Volumetric Bounding Cube -->
+        <g class="anim-float">
+          <polygon points="270,24 316,44 270,64 224,44" fill="rgba(216,203,179,0.09)" stroke="#D8CBB3" stroke-width="1.2"/>
+          <polygon points="224,44 270,64 270,96 224,76" fill="rgba(216,203,179,0.04)" stroke="#D8CBB3" stroke-opacity="0.65" stroke-width="1.1"/>
+          <polygon points="316,44 270,64 270,96 316,76" fill="rgba(0,0,0,0.45)" stroke="#D8CBB3" stroke-opacity="0.65" stroke-width="1.1"/>
+          <circle cx="270" cy="44" r="3" fill="#E9DFCC"/>
+          <line x1="316" y1="44" x2="364" y2="30" stroke="#D8CBB3" stroke-opacity="0.55" stroke-dasharray="2 3"/>
+          <rect x="364" y="18" width="112" height="24" rx="5" fill="#050505" stroke="rgba(216,203,179,0.42)"/>
+          <text x="374" y="33" fill="#E9DFCC" font-family="JetBrains Mono, monospace" font-size="8.5">REALITY LAYER</text>
+        </g>
+
+        <!-- Sampled Point Cloud Dots -->
+        <circle cx="148" cy="64" r="1.8" fill="#D8CBB3" fill-opacity="0.7"/>
+        <circle cx="192" cy="76" r="1.5" fill="#D8CBB3" fill-opacity="0.45"/>
+        <circle cx="348" cy="78" r="1.8" fill="#D8CBB3" fill-opacity="0.6"/>
+        <circle cx="390" cy="52" r="2" fill="#E9DFCC" fill-opacity="0.8"/>
+        <circle cx="422" cy="88" r="1.5" fill="#D8CBB3" fill-opacity="0.4"/>
+        <circle cx="116" cy="84" r="1.4" fill="#D8CBB3" fill-opacity="0.35"/>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between text-[9px] font-mono text-[#71717A]">
+        <span>LIDAR · ToF · STEREO</span>
+        <span class="text-[#D8CBB3]">ROS2 / C++</span>
+      </div>
+    </div>
+  `
+};
+
+function getVentureLogo(id) {
+  if (id === "vadhu-var") return LOGOS.vadhuVar;
+  return LOGOS[id] || `<span class="w-3 h-3 rounded-full bg-[#D8CBB3]"></span>`;
 }
 
 if (typeof window !== "undefined") {
   window.PORTFOLIO_LOGOS = LOGOS;
-  window.getTechLogo = getTechLogo;
+  window.VENTURE_GRAPHICS = VENTURE_GRAPHICS;
+  window.getVentureLogo = getVentureLogo;
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { LOGOS, getTechLogo };
+  module.exports = { LOGOS, VENTURE_GRAPHICS, getVentureLogo };
 }

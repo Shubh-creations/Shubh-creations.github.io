@@ -1,820 +1,1032 @@
 /**
- * Shubham Pawar // 4x Founder & Systems Architect
- * Ultra-Minimalist Founder Portfolio Engine
- * Benchmarked: Paco Coursey, Rauno Freiberg, Linear
- * Palette: Matte Black (#000000) + Warm Sand (#D8CBB3)
+ * js/main.js — Shubham Pawar // 4x AI Founder & Systems Architect
+ * Pure Matte Black + Warm Sand Precision Instrument Engine
  */
 
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Initialize Canvas Background (Subtle Warm Sand Dot Grid)
-  if (window.NeuralCanvas) {
-    window.neuralMesh = new NeuralCanvas("neural-canvas");
-  }
+(function () {
+  "use strict";
 
-  // 2. Initialize Lucide Icons
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
-
-  // 3. Initialize Specular Spring Spotlights
-  if (window.initSpringSpotlights) {
-    window.initSpringSpotlights();
-  }
-
-  // 4. Initialize Core Data & UI Renderers
-  initSiteData();
-  setupHeroDeviceSwitcher();
-  setupArchitectureDrawer();
-  setupCommandPalette();
-  setupVimNavigation();
-  setupDossierModal();
-  setupContactModal();
-  setupCopyButtons();
-
-  // 5. Mount Systems Lab (Compact 2-Tab Interactive Proofs)
-  if (window.mountSystemsLab) {
-    window.mountSystemsLab("systems-lab-container");
-  } else if (window.mountLedgerSimulation) {
-    window.mountLedgerSimulation("suranyx-ledger-sim");
-    if (window.mountInitPlanSimulation) {
-      window.mountInitPlanSimulation("vadhuvar-initplan-sim");
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. GPU WebGL Spatial Topographic Field
+    if (window.initSpatialField) {
+      window.spatialField = window.initSpatialField("spatial-webgl");
     }
-  }
 
-  // 6. Developer Console Easter Egg
-  setupConsoleEasterEgg();
-});
+    // 2. Render Data Sections First so Observers Attach Cleanly
+    initSiteData();
+    setupHeroDeviceSwitcher();
 
-window.addEventListener("load", () => {
-  if (window.lucide) window.lucide.createIcons();
-});
-
-/* ==========================================================================
-   1. Core Data Initialization & Renderers
-   ========================================================================== */
-function initSiteData() {
-  const config = window.SITE_CONFIG;
-  if (!config) return;
-
-  document.title = `${config.founder.name} — ${config.founder.title}`;
-
-  // Render Section 2: Flagship Ventures & Active Builds (5 Active Systems + Rodimus)
-  renderVenturesAndBuilds();
-
-  // Render Section 3: AI-Native Velocity (3-Column Strip)
-  renderVelocityStrip();
-
-  // Render Section 5: Founder Experience & Open-Source Index
-  renderFounderTrackRecord();
-  renderOpenSourceIndex();
-}
-
-/**
- * Section 2: Flagship Ventures & Active Builds (Bento Grid)
- */
-function renderVenturesAndBuilds() {
-  const container = document.getElementById("ventures-grid");
-  const config = window.SITE_CONFIG;
-  if (!container || !config?.venturesAndBuilds) return;
-
-  const showSarvaFlow = config.showSarvaFlowName !== false;
-
-  container.innerHTML = config.venturesAndBuilds.map((item) => {
-    const isLive = item.isLive;
-    const displayName = (item.id === "sarva-flow" && !showSarvaFlow)
-      ? item.stealthName
-      : item.name;
-
-    const hasLiveUrl = item.url && item.url.startsWith("http");
-    const isGithub = item.url && item.url.includes("github.com");
-
-    const linkLabel = isGithub
-      ? "GitHub ↗"
-      : isLive
-      ? "Live Platform ↗"
-      : "View System ↗";
-
-    return `
-      <article class="bento-card p-6 sm:p-7 flex flex-col justify-between group">
-        <div>
-          <!-- Header Row -->
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-[var(--accent)]'} ${isLive ? 'animate-pulse' : ''}"></span>
-              <span class="text-xs font-mono text-[#A1A1AA] uppercase tracking-wider">${item.role}</span>
-            </div>
-            <span class="text-[10px] font-mono text-[#71717A] bg-white/[0.03] px-2 py-0.5 rounded border border-white/5">
-              ${item.status}
-            </span>
-          </div>
-
-          <!-- Title & Tagline -->
-          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2 flex items-center gap-2">
-            <span>${displayName}</span>
-          </h3>
-
-          <p class="text-sm text-[#A1A1AA] font-normal leading-relaxed mb-5">
-            ${item.tagline}
-          </p>
-        </div>
-
-        <div>
-          <!-- 3 Monospace Invariant Tags -->
-          <div class="flex flex-wrap items-center gap-1.5 mb-5 font-mono text-[11px]">
-            ${item.tags.map(tag => `
-              <span class="px-2 py-0.5 rounded bg-white/[0.04] text-[var(--accent)] border border-white/[0.06]">
-                ${tag}
-              </span>
-            `).join('')}
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex items-center gap-2.5 pt-4 border-t border-white/[0.06]">
-            ${hasLiveUrl ? `
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-sand text-xs py-1.5 px-3.5 inline-flex items-center gap-1.5">
-                <span>${linkLabel}</span>
-              </a>
-            ` : ''}
-
-            <button onclick="openSpecDrawer('${item.specId}')" class="btn-ghost text-xs py-1.5 px-3 inline-flex items-center gap-1.5" title="View Technical Architecture">
-              <i data-lucide="terminal" class="w-3.5 h-3.5 text-[var(--accent)]"></i>
-              <span>Architecture</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  if (window.lucide) window.lucide.createIcons();
-}
-
-/**
- * Section 3: AI-Native Velocity (3-Column Strip)
- */
-function renderVelocityStrip() {
-  const container = document.getElementById("velocity-strip-container");
-  const config = window.SITE_CONFIG;
-  if (!container || !config?.velocityPrinciples) return;
-
-  container.innerHTML = config.velocityPrinciples.map((item) => `
-    <div class="bento-card p-6 flex flex-col justify-between group">
-      <div>
-        <div class="text-xs font-mono text-[var(--accent)] font-bold mb-2">
-          ${item.step} // PRINCIPLE
-        </div>
-        <h3 class="text-lg font-bold text-white tracking-tight mb-2">
-          ${item.title}
-        </h3>
-        <p class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-normal">
-          ${item.desc}
-        </p>
-      </div>
-    </div>
-  `).join('');
-}
-
-/**
- * Section 5 Left: Founder Track Record
- */
-function renderFounderTrackRecord() {
-  const container = document.getElementById("founder-experience-list");
-  const config = window.SITE_CONFIG;
-  if (!container || !config?.founderExperience) return;
-
-  container.innerHTML = config.founderExperience.map((item) => `
-    <div class="relative pl-6 pb-6 last:pb-1 border-l border-white/[0.08] group">
-      <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[var(--accent)] ring-4 ring-[#000000]"></div>
-      <div class="text-[11px] font-mono text-[var(--accent)] mb-0.5">${item.period}</div>
-      <h4 class="text-sm sm:text-base font-bold text-white group-hover:text-[var(--accent)] transition-colors">
-        ${item.role} <span class="text-[#71717A] font-normal">at ${item.organization}</span>
-      </h4>
-      <p class="text-xs text-[#A1A1AA] mt-1.5 leading-relaxed font-normal">
-        ${item.detail}
-      </p>
-    </div>
-  `).join('');
-}
-
-/**
- * Section 5 Right: Verified Open-Source GitHub Index
- */
-async function renderOpenSourceIndex() {
-  const container = document.getElementById("opensource-index-list");
-  const config = window.SITE_CONFIG;
-  if (!container || !config?.openSourceIndex) return;
-
-  // Render static cache first
-  container.innerHTML = config.openSourceIndex.map((repo) => `
-    <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="bento-card p-4 sm:p-5 flex flex-col justify-between group block transition-all">
-      <div>
-        <div class="flex items-center justify-between gap-2 mb-1.5">
-          <div class="flex items-center gap-2">
-            <i data-lucide="folder-git-2" class="w-4 h-4 text-[var(--accent)] shrink-0"></i>
-            <span class="font-mono font-bold text-sm text-white group-hover:text-[var(--accent)] transition-colors">${repo.name}</span>
-          </div>
-          <span class="text-[10px] font-mono text-[#A1A1AA] flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
-            ${repo.language}
-          </span>
-        </div>
-        <p class="text-xs text-[#A1A1AA] leading-relaxed mb-3">
-          ${repo.desc}
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-[11px] font-mono text-[#71717A] pt-2 border-t border-white/[0.05]">
-        <div class="flex items-center gap-1 text-[var(--accent)]">
-          <i data-lucide="star" class="w-3 h-3"></i>
-          <span class="repo-star-count" data-repo="${repo.name}">★ Active</span>
-        </div>
-        <span class="group-hover:text-white transition-colors">View Source ↗</span>
-      </div>
-    </a>
-  `).join('');
-
-  if (window.lucide) window.lucide.createIcons();
-
-  // Async GitHub API verification (rate-limit safe)
-  try {
-    const res = await fetch("https://api.github.com/users/Shubh-creations/repos?sort=updated&per_page=20");
-    if (!res.ok) return;
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      data.forEach((r) => {
-        const starEl = document.querySelector(`.repo-star-count[data-repo="${r.name}"]`);
-        if (starEl && typeof r.stargazers_count === "number") {
-          starEl.textContent = `★ ${r.stargazers_count}`;
-        }
-      });
+    // 3. Systems Lab (2 Live Interactive Proofs)
+    if (window.mountSystemsLab) {
+      window.mountSystemsLab("systems-lab-container");
     }
-  } catch (err) {
-    // Graceful fallback to static cache
-  }
-}
 
-/* ==========================================================================
-   2. Hero Live Device Switcher (Suranyx, Vadhu-Var, CUAS)
-   ========================================================================== */
-function setupHeroDeviceSwitcher() {
-  const container = document.getElementById("hero-device-screen");
-  if (!container) return;
+    // 4. Interactive Controls & Modals
+    setupArchitectureDrawer();
+    setupCommandPalette();
+    setupVimNavigation();
+    setupDossierModal();
+    setupContactModal();
+    setupCopyButtons();
+    setupSoundToggle();
+    setupLiveClock();
 
-  const devices = [
-    {
-      id: "suranyx",
-      name: "Suranyx",
-      badge: "LIVE FINANCIAL OS",
-      metricLabel: "Runway Security",
-      metricVal: "100% Invariant",
-      subMetric: "SHA-256 Ledger Verified",
-      telemetry: "Multi-Tenant RLS · ReBIT AA · FastAPI",
-      color: "var(--accent)"
-    },
-    {
-      id: "vadhu-var",
-      name: "Vadhu-Var (VV)",
-      badge: "LIVE MATRIMONY PWA",
-      metricLabel: "Policy Latency",
-      metricVal: "<0.42 ms",
-      subMetric: "RLS InitPlan Cached",
-      telemetry: "PostgreSQL · Atomic RPCs · Trilingual",
-      color: "var(--accent)"
-    },
-    {
-      id: "cuas",
-      name: "CUAS Tactical",
-      badge: "EDGE DEFENSE AI",
-      metricLabel: "Threat Latency",
-      metricVal: "<100 ms",
-      subMetric: "TensorRT 92.4% mAP",
-      telemetry: "Jetson Orin · mmWave Radar + YOLOv8",
-      color: "var(--accent)"
+    // 5. Scroll Choreography & Physics
+    setupScrollEffects();
+    setupRevealObserver();
+    if (window.initSpringSpotlights) {
+      window.initSpringSpotlights();
     }
-  ];
 
-  let currentIdx = 0;
+    // 6. Vector Icons
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
 
-  function renderDevice(idx) {
-    const dev = devices[idx];
-    container.innerHTML = `
-      <!-- Device Top Status Bar -->
-      <div class="flex items-center justify-between text-[10px] font-mono text-[#A1A1AA] pb-2 border-b border-white/[0.08]">
-        <div class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="font-bold text-white">${dev.name}</span>
-        </div>
-        <span class="text-[9px] uppercase tracking-wider text-[var(--accent)] font-semibold">${dev.badge}</span>
-      </div>
-
-      <!-- Center Metric Hero Box -->
-      <div class="p-3.5 rounded-xl bg-[#000000] border border-white/[0.06] text-center space-y-1 my-1">
-        <div class="text-[10px] font-mono uppercase tracking-widest text-[#71717A]">${dev.metricLabel}</div>
-        <div class="text-2xl font-black font-mono text-white tracking-tight">${dev.metricVal}</div>
-        <div class="text-[11px] font-mono text-emerald-400 font-medium">${dev.subMetric}</div>
-      </div>
-
-      <!-- Architecture Telemetry Row -->
-      <div class="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.05] text-[10px] font-mono text-[#A1A1AA] space-y-1">
-        <div class="text-[9px] text-[#71717A] uppercase tracking-wider font-semibold">Active Invariant Stack</div>
-        <div class="text-white font-medium truncate">${dev.telemetry}</div>
-      </div>
-
-      <!-- Bottom Interactive Switcher Tabs -->
-      <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between gap-1 text-[10px] font-mono">
-        ${devices.map((d, i) => `
-          <button data-device-idx="${i}" class="px-2 py-1 rounded transition-colors ${
-            i === idx
-              ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-bold'
-              : 'text-[#71717A] hover:text-white bg-white/[0.02]'
-          }">
-            ${d.name.split(' ')[0]}
-          </button>
-        `).join('')}
-      </div>
-    `;
-
-    container.querySelectorAll('[data-device-idx]').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const i = Number(e.currentTarget.getAttribute('data-device-idx'));
-        currentIdx = i;
-        if (window.soundEngine) window.soundEngine.playClick(750, 0.02);
-        renderDevice(currentIdx);
-      });
-    });
-  }
-
-  renderDevice(currentIdx);
-
-  // Auto-cycle device previews every 8 seconds when tab is active
-  setInterval(() => {
-    if (document.hidden) return;
-    currentIdx = (currentIdx + 1) % devices.length;
-    renderDevice(currentIdx);
-  }, 8000);
-}
-
-/* ==========================================================================
-   3. Interactive Architecture Spec Drawer
-   ========================================================================== */
-function setupArchitectureDrawer() {
-  const drawer = document.getElementById("architecture-drawer");
-  const closeBtn = document.getElementById("close-spec-drawer");
-  if (!drawer) return;
-
-  function closeDrawer() {
-    drawer.classList.add("hidden");
-    drawer.classList.remove("flex");
-    document.body.style.overflow = "";
-  }
-
-  closeBtn?.addEventListener("click", closeDrawer);
-  drawer.addEventListener("click", (e) => {
-    if (e.target === drawer) closeDrawer();
+    // 7. Subtle Console Signature
+    setupConsoleSignature();
   });
 
-  window.openSpecDrawer = (specId) => {
+  window.addEventListener("load", function () {
+    if (window.lucide) window.lucide.createIcons();
+  });
+
+  /* ==========================================================================
+     1. Data Renderers
+     ========================================================================== */
+  function initSiteData() {
     const config = window.SITE_CONFIG;
-    if (!config?.architectureSpecs || !drawer) return;
-    const spec = config.architectureSpecs[specId];
-    if (!spec) return;
+    if (!config) return;
+    document.title = `${config.founder.name} — ${config.founder.title} | Suranyx, Vadhu-Var, Rodimus Tech`;
+    renderVenturesAndBuilds();
+    renderVelocityStrip();
+    renderFounderTrackRecord();
+    renderOpenSourceIndex();
+  }
 
-    const content = document.getElementById("spec-drawer-content");
-    if (!content) return;
+  function renderVenturesAndBuilds() {
+    const container = document.getElementById("ventures-grid");
+    const config = window.SITE_CONFIG;
+    if (!container || !config || !config.venturesAndBuilds) return;
 
-    content.innerHTML = `
-      <div class="space-y-6">
-        <!-- Header -->
-        <div class="pb-4 border-b border-white/[0.08]">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
-            <span class="text-xs font-mono text-[var(--accent)] uppercase tracking-wider">${spec.badge}</span>
-          </div>
-          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">${spec.title}</h3>
-          <p class="text-xs sm:text-sm text-[#A1A1AA] mt-1">${spec.subtitle}</p>
-        </div>
+    const showSarvaFlow = config.showSarvaFlowName !== false;
+    const graphics = window.VENTURE_GRAPHICS || {};
+    const getLogo = window.getVentureLogo || function () { return ""; };
 
-        <!-- Topology Diagram -->
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[#71717A] mb-2 font-semibold">Topology & Execution Flow</h4>
-          <pre class="spec-topology-diagram"><code>${escapeHtml(spec.topologyText)}</code></pre>
-        </div>
+    const spanMap = {
+      "suranyx": "md:col-span-7",
+      "vadhu-var": "md:col-span-5",
+      "cuas": "md:col-span-4",
+      "ai-shorts-factory": "md:col-span-4",
+      "sarva-flow": "md:col-span-4",
+      "rodimus": "md:col-span-12"
+    };
 
-        <!-- Architectural Invariants -->
-        <div>
-          <h4 class="text-xs font-mono uppercase tracking-wider text-[#71717A] mb-3 font-semibold">Core Invariants & Guarantees</h4>
-          <div class="space-y-2.5">
-            ${spec.invariants.map(inv => `
-              <div class="p-3.5 rounded-xl bg-[#050505] border border-white/[0.06]">
-                <h5 class="text-sm font-bold text-white mb-1">${inv.name}</h5>
-                <p class="text-xs text-[#A1A1AA] leading-relaxed font-normal">${inv.desc}</p>
+    container.innerHTML = config.venturesAndBuilds.map(function (item, idx) {
+      const displayName = (item.id === "sarva-flow" && !showSarvaFlow)
+        ? item.stealthName
+        : item.name;
+      const isLive = item.isLive;
+      const isGithub = item.url && item.url.includes("github.com");
+      const linkLabel = isGithub ? "GitHub" : (isLive ? "Live Platform" : "View System");
+      const colSpan = spanMap[item.id] || "md:col-span-6";
+      const graphic = graphics[item.id] || "";
+      const delayClass = idx % 3 === 1 ? "reveal-delay-1" : (idx % 3 === 2 ? "reveal-delay-2" : "");
+
+      // Wide horizontal showcase card for Rodimus Tech
+      if (item.id === "rodimus") {
+        return `
+          <article class="reveal ${colSpan} bento-card p-6 sm:p-7">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 min-w-0">
+                ${graphic}
               </div>
-            `).join('')}
+              <div class="lg:col-span-5 flex flex-col justify-between h-full min-w-0">
+                <div>
+                  <div class="flex items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      ${getLogo(item.id)}
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="live-dot" aria-hidden="true"></span>
+                        <span class="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider truncate">${item.role}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-[-0.03em] mb-2.5">${displayName}</h3>
+                  <p class="text-sm text-[#A1A1AA] leading-relaxed mb-5">${item.tagline}</p>
+                  <div class="flex flex-wrap gap-1.5 mb-6 font-mono text-[10.5px]">
+                    ${item.tags.map(function (t) {
+                      return `<span class="px-2.5 py-1 rounded-md bg-white/[0.03] text-[#D8CBB3] border border-white/[0.08]">${t}</span>`;
+                    }).join("")}
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/[0.07]">
+                  <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-sand text-xs py-2 px-4">
+                    <span>${linkLabel}</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                  <button onclick="openSpecDrawer('${item.specId}')" class="btn-ghost text-xs py-2 px-3.5">
+                    <i data-lucide="terminal" class="w-3.5 h-3.5 text-[#D8CBB3]"></i>
+                    <span>Architecture</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article class="reveal ${delayClass} ${colSpan} bento-card p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <!-- Top Metadata Row -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${getLogo(item.id)}
+                <span class="text-[11px] font-mono text-[#A1A1AA] uppercase tracking-wider truncate">${item.role}</span>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1.5 text-[10px] font-mono text-[#71717A] bg-white/[0.025] px-2 py-0.5 rounded-full border border-white/[0.07]">
+                ${isLive ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>` : `<span class="w-1.5 h-1.5 rounded-full bg-[#D8CBB3]/70"></span>`}
+                <span>${item.status}</span>
+              </span>
+            </div>
+
+            <!-- Bespoke Micro-Graphic Stage -->
+            ${graphic ? `<div class="mb-5">${graphic}</div>` : ""}
+
+            <!-- Title & Copy -->
+            <h3 class="text-xl font-bold text-white tracking-[-0.025em] mb-2">${displayName}</h3>
+            <p class="text-[13px] text-[#A1A1AA] leading-relaxed mb-5">${item.tagline}</p>
           </div>
-        </div>
 
-        <!-- Code Snippet -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h4 class="text-xs font-mono uppercase tracking-wider text-[#71717A] font-semibold">${spec.codeSnippetTitle}</h4>
-            <button onclick="navigator.clipboard.writeText(document.getElementById('drawer-code-block').innerText); showToast('Code copied');" class="text-[11px] font-mono text-[var(--accent)] hover:underline">
-              Copy Code
-            </button>
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-4 font-mono text-[10.5px]">
+              ${item.tags.map(function (t) {
+                return `<span class="px-2 py-0.5 rounded-md bg-white/[0.03] text-[#D8CBB3] border border-white/[0.07]">${t}</span>`;
+              }).join("")}
+            </div>
+
+            <div class="flex items-center gap-2 pt-4 border-t border-white/[0.07]">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-sand text-xs py-1.5 px-3.5">
+                <span>${linkLabel}</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <button onclick="openSpecDrawer('${item.specId}')" class="btn-ghost text-xs py-1.5 px-3">
+                <i data-lucide="terminal" class="w-3.5 h-3.5 text-[#D8CBB3]"></i>
+                <span>Architecture</span>
+              </button>
+            </div>
           </div>
-          <pre class="p-4 rounded-xl bg-[#000000] border border-white/[0.08] text-xs font-mono text-[#A1A1AA] overflow-x-auto"><code id="drawer-code-block">${escapeHtml(spec.codeSnippet)}</code></pre>
-        </div>
-      </div>
-    `;
-
-    drawer.classList.remove("hidden");
-    drawer.classList.add("flex");
-    document.body.style.overflow = "hidden";
-    if (window.soundEngine) window.soundEngine.playOpen();
-  };
-}
-
-function escapeHtml(string) {
-  const entityMap = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  };
-  return String(string).replace(/[&<>"']/g, s => entityMap[s]);
-}
-
-/* ==========================================================================
-   4. Command Palette (⌘K / Ctrl+K)
-   ========================================================================== */
-function setupCommandPalette() {
-  const modal = document.getElementById("cmd-modal");
-  const input = document.getElementById("cmd-search-input");
-  const itemsContainer = document.getElementById("cmd-items-list");
-  if (!modal || !input || !itemsContainer) return;
-
-  const commands = [
-    // Navigation Anchors
-    { title: "Jump to Flagship Ventures", section: "Ventures & Systems", shortcut: "G V", action: () => scrollToSection("#ventures") },
-    { title: "Jump to Active Builds & Tooling", section: "Ventures & Systems", shortcut: "G B", action: () => scrollToSection("#builds") },
-    { title: "Jump to Interactive Systems Lab", section: "Proof of Work", shortcut: "G L", action: () => scrollToSection("#lab") },
-    { title: "Jump to Founder Track Record", section: "Pedigree", shortcut: "G E", action: () => scrollToSection("#experience") },
-    { title: "Jump to Direct Contact", section: "Connect", shortcut: "G C", action: () => scrollToSection("#contact") },
-
-    // Live Production Platforms
-    { title: "Launch Suranyx ↗ (Financial OS)", section: "Live Platforms", shortcut: "↵", action: () => window.open("https://suranyx.com", "_blank", "noopener,noreferrer") },
-    { title: "Explore Vadhu-Var ↗ (Matrimony PWA)", section: "Live Platforms", shortcut: "↵", action: () => window.open("https://vadhu-var.vercel.app", "_blank", "noopener,noreferrer") },
-    { title: "Visit Rodimus Tech ↗ (Spatial AI)", section: "Live Platforms", shortcut: "↵", action: () => window.open("https://rodimus-tech.com", "_blank", "noopener,noreferrer") },
-    { title: "View GitHub (@Shubh-creations) ↗", section: "Verified Links", shortcut: "G G", action: () => window.open("https://github.com/Shubh-creations", "_blank", "noopener,noreferrer") },
-    { title: "View LinkedIn Profile ↗", section: "Verified Links", shortcut: "↵", action: () => window.open("https://www.linkedin.com/in/shubhampawar-in/", "_blank", "noopener,noreferrer") },
-    { title: "View Twitter / X (@builtfor101) ↗", section: "Verified Links", shortcut: "↵", action: () => window.open("https://x.com/builtfor101", "_blank", "noopener,noreferrer") },
-
-    // Interactive Architecture Actions
-    { title: "Architecture Spec: Suranyx (RLS & SHA-256)", section: "Architecture", shortcut: "SPEC", action: () => { closeModal(); window.openSpecDrawer("suranyx"); } },
-    { title: "Architecture Spec: Vadhu-Var (Atomic RPCs)", section: "Architecture", shortcut: "SPEC", action: () => { closeModal(); window.openSpecDrawer("vadhu-var"); } },
-    { title: "Architecture Spec: CUAS (Jetson & TensorRT)", section: "Architecture", shortcut: "SPEC", action: () => { closeModal(); window.openSpecDrawer("cuas"); } },
-    { title: "Architecture Spec: AI-Shorts-Factory (FFmpeg)", section: "Architecture", shortcut: "SPEC", action: () => { closeModal(); window.openSpecDrawer("ai-shorts-factory"); } },
-    { title: "Architecture Spec: Sarva Flow (DAG Engine)", section: "Architecture", shortcut: "SPEC", action: () => { closeModal(); window.openSpecDrawer("sarva-flow"); } },
-    { title: "Architecture Spec: Rodimus Tech (Spatial AI)", section: "Architecture", shortcut: "SPEC", action: () => { closeModal(); window.openSpecDrawer("rodimus"); } },
-
-    // Communication Actions
-    { title: "Copy Email: shubhampawar0610@gmail.com", section: "Actions", shortcut: "COPY", action: () => copyText("shubhampawar0610@gmail.com", "Email copied to clipboard") },
-    { title: "Copy Direct Phone / WhatsApp: +91 9623422350", section: "Actions", shortcut: "COPY", action: () => copyText("+919623422350", "Phone copied to clipboard") },
-    { title: "Open Executive Presentation Dossier", section: "Actions", shortcut: "D", action: () => { closeModal(); window.openDeckModal(); } }
-  ];
-
-  let selectedIndex = 0;
-  let filteredCommands = [...commands];
-
-  function openModal() {
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-    input.value = "";
-    selectedIndex = 0;
-    filterCommands("");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => input.focus(), 50);
-    if (window.soundEngine) window.soundEngine.playOpen();
+        </article>
+      `;
+    }).join("");
   }
 
-  function closeModal() {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    document.body.style.overflow = "";
-  }
+  function renderVelocityStrip() {
+    const container = document.getElementById("velocity-strip-container");
+    const config = window.SITE_CONFIG;
+    if (!container || !config || !config.velocityPrinciples) return;
 
-  function renderList() {
-    if (filteredCommands.length === 0) {
-      itemsContainer.innerHTML = `
-        <div class="p-6 text-center text-xs font-mono text-[#71717A]">
-          No matching command found. Press Esc to close.
+    const icons = [
+      `<svg class="w-5 h-5 text-[#D8CBB3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round"/></svg>`,
+      `<svg class="w-5 h-5 text-[#D8CBB3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 9.5-8 10-4.5-.5-8-5-8-10V6l8-4z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      `<svg class="w-5 h-5 text-[#D8CBB3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>`
+    ];
+
+    container.innerHTML = config.velocityPrinciples.map(function (item, idx) {
+      return `
+        <div class="reveal reveal-delay-${idx} bento-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl bg-black border border-white/[0.09] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                ${icons[idx] || ""}
+              </div>
+              <span class="text-[11px] font-mono text-[#D8CBB3] tracking-[0.12em]">${item.step}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-tight mb-2">${item.title}</h3>
+            <p class="text-[13px] text-[#A1A1AA] leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-5 h-[1px] w-full bg-white/[0.06] overflow-hidden rounded-full">
+            <div class="h-full w-1/3 bg-gradient-to-r from-transparent via-[#D8CBB3]/70 to-transparent anim-scanline" style="animation-delay:${idx * 0.6}s"></div>
+          </div>
         </div>
       `;
-      return;
+    }).join("");
+  }
+
+  function renderFounderTrackRecord() {
+    const container = document.getElementById("founder-experience-list");
+    const config = window.SITE_CONFIG;
+    if (!container || !config || !config.founderExperience) return;
+
+    const logos = window.PORTFOLIO_LOGOS || {};
+    function pickLogo(org) {
+      const n = (org || "").toLowerCase();
+      if (n.includes("suranyx")) return logos.suranyx || "";
+      if (n.includes("vadhu")) return logos.vadhuVar || "";
+      if (n.includes("rodimus")) return logos.rodimus || "";
+      if (n.includes("postman")) return logos.postman || "";
+      if (n.includes("patil")) return logos.dypatil || "";
+      return "";
     }
 
-    itemsContainer.innerHTML = filteredCommands.map((cmd, idx) => `
-      <div data-cmd-idx="${idx}" class="cmd-item px-4 py-2.5 flex items-center justify-between cursor-pointer rounded-lg text-xs font-mono ${
-        idx === selectedIndex ? 'bg-[var(--accent)]/15 text-[var(--accent)]' : 'text-[#A1A1AA] hover:bg-white/[0.03] hover:text-white'
-      }">
-        <div class="flex items-center gap-2.5 truncate">
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[var(--accent)] shrink-0 ${idx === selectedIndex ? 'opacity-100' : 'opacity-0'}"></i>
-          <span class="truncate font-medium text-white">${cmd.title}</span>
-          <span class="text-[10px] text-[#71717A] hidden sm:inline">(${cmd.section})</span>
+    container.innerHTML = config.founderExperience.map(function (item) {
+      const orgHtml = item.url
+        ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-[#A1A1AA] hover:text-[#D8CBB3] transition-colors">${item.organization} ↗</a>`
+        : `<span class="text-[#71717A]">${item.organization}</span>`;
+
+      return `
+        <div class="relative pl-6 pb-6 last:pb-1 border-l border-white/[0.08] group">
+          <div class="absolute -left-[4.5px] top-2 w-2 h-2 rounded-full bg-[#D8CBB3] ring-4 ring-[#050505] group-hover:scale-125 transition-transform"></div>
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 hidden sm:block">${pickLogo(item.organization)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10.5px] font-mono text-[#D8CBB3] mb-0.5 tracking-wide">${item.period}</div>
+              <h4 class="text-sm font-bold text-white leading-snug">
+                ${item.role} <span class="font-normal text-[#71717A]">·</span> <span class="font-medium text-xs">${orgHtml}</span>
+              </h4>
+              <p class="text-xs text-[#A1A1AA] mt-1.5 leading-relaxed">${item.detail}</p>
+            </div>
+          </div>
         </div>
-        ${cmd.shortcut ? `<span class="kbd-badge shrink-0">${cmd.shortcut}</span>` : ''}
-      </div>
-    `).join('');
+      `;
+    }).join("");
+  }
+
+  async function renderOpenSourceIndex() {
+    const container = document.getElementById("opensource-index-list");
+    const config = window.SITE_CONFIG;
+    if (!container || !config || !config.openSourceIndex) return;
+
+    const logos = window.PORTFOLIO_LOGOS || {};
+
+    container.innerHTML = config.openSourceIndex.map(function (repo) {
+      const isPrivate = repo.language === "Private";
+      const iconMark = repo.name.toLowerCase() === "supercare" && logos.supercare
+        ? logos.supercare
+        : `<div class="w-7 h-7 rounded-[8px] bg-black border border-white/[0.1] flex items-center justify-center shrink-0"><i data-lucide="folder-git-2" class="w-3.5 h-3.5 text-[#D8CBB3]"></i></div>`;
+
+      return `
+        <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="bento-card p-4 sm:p-5 flex flex-col justify-between group block">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${iconMark}
+                <span class="font-mono font-semibold text-sm text-white group-hover:text-[#D8CBB3] transition-colors truncate">${repo.name}</span>
+              </div>
+              <span class="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                isPrivate
+                  ? "border-[#D8CBB3]/30 bg-[#D8CBB3]/[0.07] text-[#D8CBB3]"
+                  : "border-white/[0.08] bg-white/[0.03] text-[#A1A1AA]"
+              }">
+                ${isPrivate ? "Private" : repo.language}
+              </span>
+            </div>
+            <p class="text-xs text-[#A1A1AA] leading-relaxed mb-3.5">${repo.desc}</p>
+          </div>
+          <div class="flex items-center justify-between text-[10.5px] font-mono text-[#71717A] pt-2.5 border-t border-white/[0.06]">
+            <span class="inline-flex items-center gap-1.5 ${isPrivate ? "text-[#A1A1AA]" : "text-[#D8CBB3]"}">
+              ${isPrivate
+                ? `<i data-lucide="lock" class="w-3 h-3"></i><span>Restricted Access</span>`
+                : `<i data-lucide="star" class="w-3 h-3"></i><span class="repo-star-count" data-repo="${repo.name}">Public Repo</span>`
+              }
+            </span>
+            <span class="group-hover:text-white transition-colors">${isPrivate ? "Repository ↗" : "View Source ↗"}</span>
+          </div>
+        </a>
+      `;
+    }).join("");
 
     if (window.lucide) window.lucide.createIcons();
 
-    itemsContainer.querySelectorAll('.cmd-item').forEach(el => {
-      el.addEventListener('click', () => {
-        const idx = Number(el.getAttribute('data-cmd-idx'));
-        filteredCommands[idx].action();
-        closeModal();
+    try {
+      const res = await fetch("https://api.github.com/users/Shubh-creations/repos?sort=updated&per_page=20");
+      if (!res.ok) return;
+      const repos = await res.json();
+      if (Array.isArray(repos)) {
+        repos.forEach(function (r) {
+          const el = document.querySelector(`.repo-star-count[data-repo="${r.name}"]`);
+          if (el && typeof r.stargazers_count === "number") {
+            el.textContent = `${r.stargazers_count} ${r.stargazers_count === 1 ? "star" : "stars"}`;
+          }
+        });
+      }
+    } catch (e) {
+      // Silent static fallback
+    }
+  }
+
+  /* ==========================================================================
+     2. Hero 3D Hardware Console Live Graphics Switcher
+     ========================================================================== */
+  function setupHeroDeviceSwitcher() {
+    const container = document.getElementById("hero-device-screen");
+    if (!container) return;
+
+    const views = [
+      {
+        tab: "Suranyx",
+        title: "Suranyx Financial OS",
+        badge: "SHA-256 VERIFIED",
+        metric: "100%",
+        metricUnit: "invariant",
+        metricLabel: "Multi-Tenant RLS Isolation",
+        foot: "FastAPI · ReBIT AA · Audit Ledger",
+        svg: `
+          <svg class="w-full h-24" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hSx" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D8CBB3" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#D8CBB3" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+            <line x1="0" y1="36" x2="320" y2="36" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+            <path d="M0 74 C48 66, 70 46, 118 52 C166 58, 196 22, 244 26 C276 29, 298 16, 320 12 L320 90 L0 90 Z" fill="url(#hSx)"/>
+            <path class="anim-spark-trace" d="M0 74 C48 66, 70 46, 118 52 C166 58, 196 22, 244 26 C276 29, 298 16, 320 12" stroke="#D8CBB3" stroke-width="2" stroke-linecap="round"/>
+            <circle class="anim-node-ping" cx="244" cy="26" r="7" fill="#D8CBB3" fill-opacity="0.22"/>
+            <circle cx="244" cy="26" r="3" fill="#E9DFCC"/>
+            <rect x="6" y="72" width="60" height="14" rx="3" fill="#050505" stroke="rgba(216,203,179,0.28)"/>
+            <text x="12" y="82" fill="#D8CBB3" font-family="JetBrains Mono, monospace" font-size="7">TX-091 OK</text>
+            <rect x="74" y="72" width="60" height="14" rx="3" fill="#050505" stroke="rgba(16,185,129,0.35)"/>
+            <text x="80" y="82" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="7">TX-092 OK</text>
+          </svg>
+        `
+      },
+      {
+        tab: "Vadhu-Var",
+        title: "Vadhu-Var (VV) PWA",
+        badge: "INITPLAN CACHED",
+        metric: "<0.42",
+        metricUnit: "ms",
+        metricLabel: "PostgreSQL Query Planner",
+        foot: "EN · मराठी · हिन्दी · Atomic RPCs",
+        svg: `
+          <svg class="w-full h-24" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <text x="0" y="18" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8.5">NAIVE auth.uid() · 84.6 ms</text>
+            <rect x="0" y="24" width="300" height="10" rx="5" fill="rgba(255,255,255,0.06)"/>
+            <rect x="0" y="24" width="288" height="10" rx="5" fill="rgba(255,255,255,0.20)"/>
+            <text x="0" y="54" fill="#E9DFCC" font-family="JetBrains Mono, monospace" font-size="8.5">INITPLAN (SELECT auth.uid()) · &lt;0.42 ms</text>
+            <rect x="0" y="60" width="300" height="10" rx="5" fill="rgba(255,255,255,0.06)"/>
+            <rect x="0" y="60" width="12" height="10" rx="5" fill="#D8CBB3"/>
+            <text x="20" y="68.5" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="8">201× SPEEDUP</text>
+            <text x="0" y="85" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="7.5">Index Only Scan · 1 InitPlan eval across 50,000 rows</text>
+          </svg>
+        `
+      },
+      {
+        tab: "CUAS",
+        title: "CUAS Edge Defense",
+        badge: "TENSORRT 92.4%",
+        metric: "<100",
+        metricUnit: "ms",
+        metricLabel: "Threat-to-Action Loop",
+        foot: "Jetson Orin · mmWave + YOLOv8",
+        svg: `
+          <svg class="w-full h-24" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="hRad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D8CBB3" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#D8CBB3" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(52, 45)">
+              <circle r="38" stroke="rgba(216,203,179,0.28)" stroke-width="0.9"/>
+              <circle r="24" stroke="rgba(255,255,255,0.09)" stroke-dasharray="2 3"/>
+              <circle r="11" stroke="rgba(255,255,255,0.09)"/>
+              <line x1="-40" y1="0" x2="40" y2="0" stroke="rgba(255,255,255,0.08)"/>
+              <line x1="0" y1="-40" x2="0" y2="40" stroke="rgba(255,255,255,0.08)"/>
+              <g class="anim-radar-sweep">
+                <path d="M0 0 L0 -38 A38 38 0 0 1 32 -20 Z" fill="url(#hRad)"/>
+                <line x1="0" y1="0" x2="0" y2="-38" stroke="#D8CBB3" stroke-width="1.2"/>
+              </g>
+              <circle class="anim-node-ping" cx="18" cy="-16" r="5" fill="#D8CBB3" fill-opacity="0.25"/>
+              <circle cx="18" cy="-16" r="2" fill="#E9DFCC"/>
+            </g>
+            <text x="116" y="24" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="8">TRACK ACQUISITION</text>
+            <text x="116" y="42" fill="#F5F5F7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">AZ 042.8° · EL 11.4°</text>
+            <text x="116" y="58" fill="#D8CBB3" font-family="JetBrains Mono, monospace" font-size="8.5">RF + mmWave + EO/IR FUSED</text>
+            <text x="116" y="74" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="8">● LOCK CONFIRMED · 11.8ms GPU</text>
+          </svg>
+        `
+      }
+    ];
+
+    let currentIdx = 0;
+    let paused = false;
+
+    function render(idx) {
+      const v = views[idx];
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-white">${v.title}</span>
+            <span class="text-[9.5px] font-mono text-[#D8CBB3] px-2 py-0.5 rounded-full bg-[#D8CBB3]/[0.08] border border-[#D8CBB3]/25">${v.badge}</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-black border border-white/[0.07]">
+            <div class="flex items-baseline justify-between mb-2">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold font-mono text-white tracking-tight">${v.metric}</span>
+                <span class="text-xs font-mono text-[#D8CBB3]">${v.metricUnit}</span>
+              </div>
+              <span class="text-[10px] font-mono text-[#71717A]">${v.metricLabel}</span>
+            </div>
+            ${v.svg}
+          </div>
+
+          <div class="text-[10px] font-mono text-[#71717A] flex items-center justify-between">
+            <span class="truncate">${v.foot}</span>
+          </div>
+
+          <div class="pt-3 border-t border-white/[0.08] grid grid-cols-3 gap-1.5 text-[10.5px] font-mono">
+            ${views.map(function (item, i) {
+              return `
+                <button data-console-idx="${i}" class="py-1.5 rounded-lg transition-all ${
+                  i === idx
+                    ? "bg-[#D8CBB3] text-black font-bold"
+                    : "bg-white/[0.03] text-[#71717A] hover:text-white border border-white/[0.06]"
+                }">${item.tab}</button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll("[data-console-idx]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentIdx = Number(btn.getAttribute("data-console-idx"));
+          if (window.soundEngine) window.soundEngine.playClick(780, 0.02);
+          render(currentIdx);
+        });
+      });
+    }
+
+    container.addEventListener("pointerenter", function () { paused = true; });
+    container.addEventListener("pointerleave", function () { paused = false; });
+
+    render(currentIdx);
+
+    setInterval(function () {
+      if (document.hidden || paused) return;
+      currentIdx = (currentIdx + 1) % views.length;
+      render(currentIdx);
+    }, 6500);
+  }
+
+  /* ==========================================================================
+     3. Architecture Spec Drawer
+     ========================================================================== */
+  function setupArchitectureDrawer() {
+    const drawer = document.getElementById("architecture-drawer");
+    const closeBtn = document.getElementById("close-spec-drawer");
+    if (!drawer) return;
+
+    function close() {
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    closeBtn && closeBtn.addEventListener("click", close);
+    drawer.addEventListener("click", function (e) { if (e.target === drawer) close(); });
+
+    window.openSpecDrawer = function (specId) {
+      const config = window.SITE_CONFIG;
+      if (!config || !config.architectureSpecs) return;
+      const spec = config.architectureSpecs[specId];
+      if (!spec) return;
+
+      const content = document.getElementById("spec-drawer-content");
+      if (!content) return;
+
+      content.innerHTML = `
+        <div class="space-y-6">
+          <div class="pb-4 border-b border-white/[0.08]">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D8CBB3]"></span>
+              <span class="text-[10.5px] font-mono text-[#D8CBB3] uppercase tracking-[0.12em]">${spec.badge}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">${spec.title}</h3>
+            <p class="text-xs sm:text-sm text-[#A1A1AA] mt-1">${spec.subtitle}</p>
+          </div>
+
+          <div>
+            <div class="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#71717A] mb-2">Topology &amp; Data Flow</div>
+            <pre class="spec-topology-diagram"><code>${escapeHtml(spec.topologyText)}</code></pre>
+          </div>
+
+          <div>
+            <div class="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#71717A] mb-3">Core Invariants</div>
+            <div class="space-y-2.5">
+              ${spec.invariants.map(function (inv) {
+                return `
+                  <div class="p-4 rounded-xl bg-black border border-white/[0.07]">
+                    <h5 class="text-sm font-semibold text-white mb-1">${inv.name}</h5>
+                    <p class="text-xs text-[#A1A1AA] leading-relaxed">${inv.desc}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#71717A] truncate">${spec.codeSnippetTitle}</span>
+              <button id="drawer-copy-code-btn" class="text-[11px] font-mono text-[#D8CBB3] hover:underline shrink-0">Copy Code</button>
+            </div>
+            <pre class="p-4 rounded-xl bg-black border border-white/[0.08] text-xs font-mono text-[#A1A1AA] overflow-x-auto leading-relaxed"><code id="drawer-code-block">${escapeHtml(spec.codeSnippet)}</code></pre>
+          </div>
+        </div>
+      `;
+
+      content.querySelector("#drawer-copy-code-btn")?.addEventListener("click", function () {
+        const block = document.getElementById("drawer-code-block");
+        if (block) copyText(block.innerText, "Snippet copied to clipboard.");
+      });
+
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (window.soundEngine) window.soundEngine.playOpen();
+    };
+  }
+
+  /* ==========================================================================
+     4. Command Palette (⌘K / Ctrl+K)
+     ========================================================================== */
+  function setupCommandPalette() {
+    const modal = document.getElementById("cmd-modal");
+    const input = document.getElementById("cmd-search-input");
+    const listEl = document.getElementById("cmd-items-list");
+    if (!modal || !input || !listEl) return;
+
+    const commands = [
+      { title: "Ventures & Production Systems", section: "Jump", shortcut: "G V", action: function () { scrollToSection("#ventures"); } },
+      { title: "Active Builds & Tooling", section: "Jump", shortcut: "G B", action: function () { scrollToSection("#builds"); } },
+      { title: "Interactive Systems Lab", section: "Jump", shortcut: "G L", action: function () { scrollToSection("#lab"); } },
+      { title: "Founder Track Record & GitHub", section: "Jump", shortcut: "G E", action: function () { scrollToSection("#experience"); } },
+      { title: "Direct Contact", section: "Jump", shortcut: "G C", action: function () { scrollToSection("#contact"); } },
+
+      { title: "Launch Suranyx ↗", section: "Live", shortcut: "↵", action: function () { openExt("https://suranyx.com"); } },
+      { title: "Explore Vadhu-Var (VV) ↗", section: "Live", shortcut: "↵", action: function () { openExt("https://vadhu-var.vercel.app"); } },
+      { title: "Visit Rodimus Tech ↗", section: "Live", shortcut: "↵", action: function () { openExt("https://rodimus-tech.com"); } },
+      { title: "GitHub (@Shubh-creations) ↗", section: "Links", shortcut: "G G", action: function () { openExt("https://github.com/Shubh-creations"); } },
+      { title: "LinkedIn Profile ↗", section: "Links", shortcut: "↵", action: function () { openExt("https://www.linkedin.com/in/shubhampawar-in/"); } },
+      { title: "X (@builtfor101) ↗", section: "Links", shortcut: "↵", action: function () { openExt("https://x.com/builtfor101"); } },
+
+      { title: "Spec: Suranyx (RLS & SHA-256)", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("suranyx"); } },
+      { title: "Spec: Vadhu-Var (Atomic RPCs)", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("vadhu-var"); } },
+      { title: "Spec: CUAS (Jetson TensorRT)", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("cuas"); } },
+      { title: "Spec: AI-Shorts-Factory", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("ai-shorts-factory"); } },
+      { title: "Spec: Sarva Flow (DAG Engine)", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("sarva-flow"); } },
+      { title: "Spec: Rodimus Tech (Spatial AI)", section: "Arch", shortcut: "SPEC", action: function () { close(); window.openSpecDrawer("rodimus"); } },
+
+      { title: "Copy Email: shubhampawar0610@gmail.com", section: "Action", shortcut: "COPY", action: function () { copyText("shubhampawar0610@gmail.com", "Email copied."); } },
+      { title: "Copy Phone: +91 9623422350", section: "Action", shortcut: "COPY", action: function () { copyText("+919623422350", "Phone copied."); } },
+      { title: "Open Executive Founder Dossier", section: "Action", shortcut: "D", action: function () { close(); if (window.openDeckModal) window.openDeckModal(); } },
+      { title: "Toggle Tactile Audio SFX", section: "Pref", shortcut: "SFX", action: function () { toggleSoundUI(); } }
+    ];
+
+    let selectedIdx = 0;
+    let filtered = commands.slice();
+
+    function open() {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      input.value = "";
+      filtered = commands.slice();
+      selectedIdx = 0;
+      render();
+      document.body.style.overflow = "hidden";
+      setTimeout(function () { input.focus(); }, 30);
+      if (window.soundEngine) window.soundEngine.playOpen();
+    }
+
+    function close() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function render() {
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs font-mono text-[#71717A]">No commands match. Press Esc.</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(function (c, i) {
+        const active = i === selectedIdx;
+        return `
+          <div data-cmd-idx="${i}" class="cmd-item ${active ? "is-selected" : ""} px-3.5 py-2.5 flex items-center justify-between cursor-pointer rounded-lg text-xs font-mono text-[#A1A1AA]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0 ${active ? "bg-[#D8CBB3]" : "bg-white/10"}"></span>
+              <span class="truncate text-white font-medium">${c.title}</span>
+              <span class="text-[10px] text-[#52525B] hidden sm:inline shrink-0">${c.section}</span>
+            </div>
+            <span class="kbd-badge shrink-0 ml-2">${c.shortcut}</span>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".cmd-item").forEach(function (row) {
+        row.addEventListener("click", function () {
+          const i = Number(row.getAttribute("data-cmd-idx"));
+          const cmd = filtered[i];
+          close();
+          if (cmd) cmd.action();
+        });
+      });
+    }
+
+    input.addEventListener("input", function () {
+      const q = input.value.toLowerCase().trim();
+      filtered = q
+        ? commands.filter(function (c) {
+            return c.title.toLowerCase().includes(q) || c.section.toLowerCase().includes(q);
+          })
+        : commands.slice();
+      selectedIdx = 0;
+      render();
+    });
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        selectedIdx = (selectedIdx + 1) % Math.max(1, filtered.length);
+        render();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        selectedIdx = (selectedIdx - 1 + filtered.length) % Math.max(1, filtered.length);
+        render();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const cmd = filtered[selectedIdx];
+        close();
+        if (cmd) cmd.action();
+      } else if (e.key === "Escape") {
+        close();
+      }
+    });
+
+    document.querySelectorAll("[data-open-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", open);
+    });
+    document.getElementById("close-cmd-modal")?.addEventListener("click", close);
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+
+    window.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (modal.classList.contains("hidden")) open(); else close();
+      }
+    });
+  }
+
+  /* ==========================================================================
+     5. Keyboard / Vim Navigation & Modal Esc Handling
+     ========================================================================== */
+  function setupVimNavigation() {
+    let lastKey = "";
+    let timer = null;
+
+    window.addEventListener("keydown", function (e) {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (document.activeElement && document.activeElement.isContentEditable)) {
+        return;
+      }
+
+      if (e.key === "Escape") {
+        ["cmd-modal", "architecture-drawer", "deck-modal", "contact-modal"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) { el.classList.add("hidden"); el.classList.remove("flex"); }
+        });
+        document.body.style.overflow = "";
+        return;
+      }
+
+      // Slide navigation when Dossier modal is open
+      const deckModal = document.getElementById("deck-modal");
+      if (deckModal && !deckModal.classList.contains("hidden")) {
+        if (e.key === "ArrowRight") document.getElementById("next-slide-btn")?.click();
+        if (e.key === "ArrowLeft") document.getElementById("prev-slide-btn")?.click();
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === "d" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (window.openDeckModal) window.openDeckModal();
+        return;
+      }
+
+      if (lastKey === "g") {
+        if (key === "v") scrollToSection("#ventures");
+        else if (key === "b") scrollToSection("#builds");
+        else if (key === "l") scrollToSection("#lab");
+        else if (key === "e") scrollToSection("#experience");
+        else if (key === "c") scrollToSection("#contact");
+        else if (key === "t") scrollToSection("#top");
+        else if (key === "g") openExt("https://github.com/Shubh-creations");
+        lastKey = "";
+        clearTimeout(timer);
+        return;
+      }
+
+      if (key === "g") {
+        lastKey = "g";
+        timer = setTimeout(function () { lastKey = ""; }, 900);
+      }
+    });
+  }
+
+  /* ==========================================================================
+     6. Executive Dossier Modal
+     ========================================================================== */
+  function setupDossierModal() {
+    const modal = document.getElementById("deck-modal");
+    const config = window.SITE_CONFIG;
+    if (!modal || !config || !config.founderDossier) return;
+
+    let idx = 0;
+    const slides = config.founderDossier;
+
+    function render() {
+      const s = slides[idx];
+      const content = document.getElementById("deck-slide-content");
+      const ind = document.getElementById("slide-indicator");
+      const bar = document.getElementById("slide-progress-bar");
+      if (ind) ind.textContent = `0${idx + 1} / 0${slides.length}`;
+      if (bar) bar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      if (content) {
+        content.innerHTML = `
+          <div class="space-y-5">
+            <div class="pb-4 border-b border-white/[0.08]">
+              <div class="text-[10.5px] font-mono uppercase tracking-[0.14em] text-[#D8CBB3] font-semibold">${s.keyMetric}</div>
+              <h3 class="text-2xl font-bold text-white tracking-tight mt-1">${s.title}</h3>
+              <p class="text-xs text-[#A1A1AA] mt-0.5">${s.subtitle}</p>
+            </div>
+            <p class="text-sm text-[#F5F5F7] leading-relaxed">${s.content}</p>
+            <div class="p-4 rounded-xl bg-black border border-white/[0.08] space-y-2.5">
+              <div class="text-[10px] font-mono uppercase tracking-[0.12em] text-[#71717A]">Key Invariants</div>
+              <ul class="space-y-2 text-xs text-[#A1A1AA]">
+                ${s.bullets.map(function (b) {
+                  return `<li class="flex items-start gap-2.5"><span class="text-[#D8CBB3] shrink-0">→</span><span>${b}</span></li>`;
+                }).join("")}
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.openDeckModal = function () {
+      idx = 0;
+      render();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (window.soundEngine) window.soundEngine.playOpen();
+    };
+    window.closeDeckModal = function () {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+
+    document.querySelectorAll("[data-open-deck]").forEach(function (b) {
+      b.addEventListener("click", window.openDeckModal);
+    });
+    document.getElementById("close-deck-modal")?.addEventListener("click", window.closeDeckModal);
+    modal.addEventListener("click", function (e) { if (e.target === modal) window.closeDeckModal(); });
+    document.getElementById("prev-slide-btn")?.addEventListener("click", function () {
+      idx = (idx - 1 + slides.length) % slides.length;
+      render();
+      if (window.soundEngine) window.soundEngine.playClick(620, 0.02);
+    });
+    document.getElementById("next-slide-btn")?.addEventListener("click", function () {
+      idx = (idx + 1) % slides.length;
+      render();
+      if (window.soundEngine) window.soundEngine.playClick(820, 0.02);
+    });
+  }
+
+  /* ==========================================================================
+     7. Contact Modal, Copy, Audio Toggle & Live Clock
+     ========================================================================== */
+  function setupContactModal() {
+    const modal = document.getElementById("contact-modal");
+    if (!modal) return;
+    window.openContactModal = function () {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      if (window.soundEngine) window.soundEngine.playOpen();
+    };
+    window.closeContactModal = function () {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+    document.querySelectorAll("[data-open-contact]").forEach(function (b) {
+      b.addEventListener("click", window.openContactModal);
+    });
+    document.getElementById("close-contact-modal")?.addEventListener("click", window.closeContactModal);
+    modal.addEventListener("click", function (e) { if (e.target === modal) window.closeContactModal(); });
+  }
+
+  function setupCopyButtons() {
+    document.querySelectorAll("[data-copy-email]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        copyText("shubhampawar0610@gmail.com", "Copied: shubhampawar0610@gmail.com");
+      });
+    });
+    document.querySelectorAll("[data-copy-phone]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        copyText("+919623422350", "Copied: +91 9623422350");
       });
     });
   }
 
-  function filterCommands(query) {
-    const q = (query || "").toLowerCase().trim();
-    if (!q) {
-      filteredCommands = [...commands];
-    } else {
-      filteredCommands = commands.filter(c =>
-        c.title.toLowerCase().includes(q) ||
-        c.section.toLowerCase().includes(q) ||
-        (c.shortcut && c.shortcut.toLowerCase().includes(q))
-      );
-    }
-    selectedIndex = 0;
-    renderList();
+  function updateSoundUI() {
+    const label = document.getElementById("sound-label");
+    const icon = document.getElementById("sound-icon");
+    if (!window.soundEngine || !label) return;
+    const on = !window.soundEngine.isMuted();
+    label.textContent = on ? "SFX On" : "SFX Off";
+    if (icon) icon.setAttribute("data-lucide", on ? "volume-2" : "volume-x");
+    if (window.lucide) window.lucide.createIcons();
   }
 
-  input.addEventListener("input", (e) => filterCommands(e.target.value));
+  function toggleSoundUI() {
+    if (!window.soundEngine) return;
+    const on = window.soundEngine.toggleSound();
+    updateSoundUI();
+    showToast(on ? "Tactile audio enabled." : "Tactile audio muted.");
+  }
 
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      selectedIndex = (selectedIndex + 1) % Math.max(1, filteredCommands.length);
-      renderList();
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      selectedIndex = (selectedIndex - 1 + filteredCommands.length) % Math.max(1, filteredCommands.length);
-      renderList();
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      if (filteredCommands[selectedIndex]) {
-        filteredCommands[selectedIndex].action();
-        closeModal();
+  function setupSoundToggle() {
+    updateSoundUI();
+    document.getElementById("sound-toggle-btn")?.addEventListener("click", toggleSoundUI);
+  }
+
+  function setupLiveClock() {
+    const el = document.getElementById("live-ist-clock");
+    if (!el) return;
+    function tick() {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(new Date());
+        el.textContent = `${formatted} IST`;
+      } catch (e) {
+        el.textContent = "IST";
       }
-    } else if (e.key === "Escape") {
-      closeModal();
     }
-  });
-
-  document.querySelectorAll("[data-open-cmd]").forEach(btn => {
-    btn.addEventListener("click", openModal);
-  });
-
-  document.getElementById("close-cmd-modal")?.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (modal.classList.contains("hidden")) openModal();
-      else closeModal();
-    }
-  });
-}
-
-function scrollToSection(selector) {
-  const el = document.querySelector(selector);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth" });
+    tick();
+    setInterval(tick, 30000);
   }
-}
 
-/* ==========================================================================
-   5. Vim-Style Single-Key Navigation
-   ========================================================================== */
-function setupVimNavigation() {
-  let lastKey = "";
-  let keyTimeout = null;
+  /* ==========================================================================
+     8. Scroll Progress, Navbar Glass State, Scroll-Spy & Reveal Choreography
+     ========================================================================== */
+  function setupScrollEffects() {
+    const bar = document.getElementById("scroll-progress");
+    const nav = document.getElementById("site-nav");
+    const links = Array.from(document.querySelectorAll("[data-nav-link]"));
+    const sectionIds = ["ventures", "builds", "lab", "experience"];
 
-  window.addEventListener("keydown", (e) => {
-    // Ignore when focus is inside form input, textarea, or contentEditable
-    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) {
+    let ticking = false;
+    function update() {
+      const y = window.scrollY;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (bar) bar.style.transform = `scaleX(${Math.min(1, y / max).toFixed(4)})`;
+      if (nav) nav.classList.toggle("is-scrolled", y > 24);
+
+      let current = "";
+      for (let i = 0; i < sectionIds.length; i++) {
+        const sec = document.getElementById(sectionIds[i]);
+        if (sec && sec.getBoundingClientRect().top <= 160) {
+          current = sectionIds[i];
+        }
+      }
+      links.forEach(function (a) {
+        a.classList.toggle("is-active", a.getAttribute("data-nav-link") === current);
+      });
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
+  function setupRevealObserver() {
+    const items = document.querySelectorAll(".reveal:not(.is-visible)");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-visible"); });
       return;
     }
 
-    if (e.key === "Escape") {
-      document.getElementById("cmd-modal")?.classList.add("hidden");
-      document.getElementById("architecture-drawer")?.classList.add("hidden");
-      document.getElementById("deck-modal")?.classList.add("hidden");
-      document.getElementById("contact-modal")?.classList.add("hidden");
-      document.body.style.overflow = "";
-      return;
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          entry.target.querySelectorAll("[data-count-target]").forEach(animateCounter);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
+  function animateCounter(el) {
+    if (el._counted) return;
+    el._counted = true;
+    const target = Number(el.getAttribute("data-count-target") || 0);
+    const suffix = el.getAttribute("data-count-suffix") || "";
+    const duration = 680;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(step);
     }
+    requestAnimationFrame(step);
+  }
 
-    const key = e.key.toLowerCase();
+  /* ==========================================================================
+     9. Utilities
+     ========================================================================== */
+  function scrollToSection(sel) {
+    const el = document.querySelector(sel);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }
 
-    if (key === "d" && !e.metaKey && !e.ctrlKey) {
-      window.openDeckModal?.();
-      return;
-    }
+  function openExt(url) {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
 
-    if (lastKey === "g") {
-      if (key === "v") scrollToSection("#ventures");
-      else if (key === "b") scrollToSection("#builds");
-      else if (key === "l") scrollToSection("#lab");
-      else if (key === "e") scrollToSection("#experience");
-      else if (key === "c") scrollToSection("#contact");
-      else if (key === "t") scrollToSection("#top");
-      else if (key === "g") window.open("https://github.com/Shubh-creations", "_blank", "noopener,noreferrer");
-      lastKey = "";
-      clearTimeout(keyTimeout);
-      return;
-    }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (s) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s];
+    });
+  }
 
-    if (key === "g") {
-      lastKey = "g";
-      keyTimeout = setTimeout(() => { lastKey = ""; }, 1000);
-    }
-  });
-}
-
-/* ==========================================================================
-   6. Executive Dossier Modal
-   ========================================================================== */
-function setupDossierModal() {
-  const modal = document.getElementById("deck-modal");
-  const config = window.SITE_CONFIG;
-  if (!modal || !config?.founderDossier) return;
-
-  let currentSlide = 0;
-  const slides = config.founderDossier;
-
-  function renderSlide(idx) {
-    const slide = slides[idx];
-    const content = document.getElementById("deck-slide-content");
-    const indicator = document.getElementById("slide-indicator");
-    const progressBar = document.getElementById("slide-progress-bar");
-
-    if (indicator) indicator.textContent = `0${idx + 1} / 0${slides.length}`;
-    if (progressBar) progressBar.style.width = `${((idx + 1) / slides.length) * 100}%`;
-
-    if (content) {
-      content.innerHTML = `
-        <div class="space-y-5">
-          <div class="pb-3 border-b border-white/[0.08]">
-            <div class="text-[10px] font-mono uppercase tracking-widest text-[var(--accent)] font-semibold">${slide.keyMetric}</div>
-            <h3 class="text-2xl font-bold text-white tracking-tight mt-1">${slide.title}</h3>
-            <p class="text-xs text-[#A1A1AA] mt-0.5">${slide.subtitle}</p>
-          </div>
-          <p class="text-sm text-[#F4F4F5] leading-relaxed font-normal">${slide.content}</p>
-          <div class="p-4 rounded-xl bg-[#000000] border border-white/[0.06] space-y-2">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-[#71717A] font-semibold">Key Architecture Invariants</div>
-            <ul class="space-y-1.5 text-xs text-[#A1A1AA]">
-              ${slide.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-[var(--accent)] shrink-0 font-bold">•</span><span>${b}</span></li>`).join('')}
-            </ul>
-          </div>
-        </div>
-      `;
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(msg);
+        if (window.soundEngine) window.soundEngine.playSuccess();
+      }).catch(function () {
+        showToast(msg);
+      });
+    } else {
+      showToast(msg);
     }
   }
 
-  window.openDeckModal = () => {
-    currentSlide = 0;
-    renderSlide(currentSlide);
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-    document.body.style.overflow = "hidden";
-    if (window.soundEngine) window.soundEngine.playOpen();
-  };
+  let toastHideTimer = null;
+  let toastRemoveTimer = null;
+  function showToast(message) {
+    const toast = document.getElementById("toast-notification");
+    const msgEl = document.getElementById("toast-message");
+    if (!toast || !msgEl) return;
 
-  window.closeDeckModal = () => {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    document.body.style.overflow = "";
-  };
+    clearTimeout(toastHideTimer);
+    clearTimeout(toastRemoveTimer);
 
-  document.querySelectorAll("[data-open-deck]").forEach(btn => {
-    btn.addEventListener("click", window.openDeckModal);
-  });
-
-  document.getElementById("close-deck-modal")?.addEventListener("click", window.closeDeckModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) window.closeDeckModal();
-  });
-
-  document.getElementById("prev-slide-btn")?.addEventListener("click", () => {
-    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-    renderSlide(currentSlide);
-    if (window.soundEngine) window.soundEngine.playClick(600, 0.02);
-  });
-
-  document.getElementById("next-slide-btn")?.addEventListener("click", () => {
-    currentSlide = (currentSlide + 1) % slides.length;
-    renderSlide(currentSlide);
-    if (window.soundEngine) window.soundEngine.playClick(800, 0.02);
-  });
-}
-
-/* ==========================================================================
-   7. Contact Modal & 1-Click Copy Buttons
-   ========================================================================== */
-function setupContactModal() {
-  const modal = document.getElementById("contact-modal");
-  if (!modal) return;
-
-  window.openContactModal = () => {
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-    document.body.style.overflow = "hidden";
-    if (window.soundEngine) window.soundEngine.playOpen();
-  };
-
-  window.closeContactModal = () => {
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-    document.body.style.overflow = "";
-  };
-
-  document.querySelectorAll("[data-open-contact]").forEach(btn => {
-    btn.addEventListener("click", window.openContactModal);
-  });
-
-  document.getElementById("close-contact-modal")?.addEventListener("click", window.closeContactModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) window.closeContactModal();
-  });
-}
-
-function setupCopyButtons() {
-  document.querySelectorAll("[data-copy-email]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      copyText("shubhampawar0610@gmail.com", "Email copied: shubhampawar0610@gmail.com");
+    msgEl.textContent = message;
+    toast.classList.remove("hidden");
+    requestAnimationFrame(function () {
+      toast.classList.add("show");
     });
-  });
 
-  document.querySelectorAll("[data-copy-phone]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      copyText("+919623422350", "WhatsApp / Phone copied: +91 9623422350");
-    });
-  });
-}
-
-function copyText(text, successMessage) {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(() => {
-      showToast(successMessage);
-      if (window.soundEngine) window.soundEngine.playSuccess();
-    });
-  } else {
-    showToast(successMessage);
+    toastHideTimer = setTimeout(function () {
+      toast.classList.remove("show");
+      toastRemoveTimer = setTimeout(function () {
+        toast.classList.add("hidden");
+      }, 280);
+    }, 2400);
   }
-}
 
-function showToast(message) {
-  const toast = document.getElementById("toast-notification");
-  const msgEl = document.getElementById("toast-message");
-  if (!toast || !msgEl) return;
+  function setupConsoleSignature() {
+    try {
+      console.log(
+        "%c SHUBHAM PAWAR // 4x AI FOUNDER & SYSTEMS ARCHITECT ",
+        "background:#000;color:#D8CBB3;font-family:monospace;font-size:11px;padding:6px 10px;border:1px solid #D8CBB3;"
+      );
+      console.log("Press Cmd/Ctrl+K for quick jump · Suranyx / Vadhu-Var / Rodimus Tech");
+    } catch (e) {}
+  }
 
-  msgEl.textContent = message;
-  toast.classList.remove("hidden");
-  toast.classList.add("show");
-
-  setTimeout(() => {
-    toast.classList.remove("show");
-    setTimeout(() => toast.classList.add("hidden"), 300);
-  }, 2400);
-}
-
-if (typeof window !== "undefined") {
   window.showToast = showToast;
   window.copyText = copyText;
-}
-
-/* ==========================================================================
-   8. Console Easter Egg (Principal Engineer Handshake)
-   ========================================================================== */
-function setupConsoleEasterEgg() {
-  const styles = [
-    "color: #D8CBB3",
-    "background: #000000",
-    "font-size: 13px",
-    "padding: 10px 16px",
-    "border-radius: 8px",
-    "border: 1px solid rgba(216, 203, 179, 0.4)",
-    "font-family: monospace"
-  ].join(";");
-
-  console.log(
-    "%c⚡ Shubham Pawar // 4x AI Founder & Systems Architect\nSuranyx (suranyx.com) • Vadhu-Var (vadhu-var.vercel.app) • Rodimus Tech (rodimus-tech.com)\nDirect: shubhampawar0610@gmail.com | 𝕏: @builtfor101 | GitHub: github.com/Shubh-creations",
-    styles
-  );
-}
+})();

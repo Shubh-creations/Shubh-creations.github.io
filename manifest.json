@@ -1,6 +1,6 @@
 {
-  "short_name": "Shubh OS",
-  "name": "Shubh // Super Intelligent Personnel OS & Investor Hub",
+  "short_name": "Shubham Pawar",
+  "name": "Shubham Pawar — Founder & Systems Architect",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#030712",
-  "background_color": "#030712"
+  "theme_color": "#000000",
+  "background_color": "#000000"
 }

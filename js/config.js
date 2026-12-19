@@ -1,6 +1,6 @@
 /**
  * Shubham Pawar // 4x Founder & Systems Architect
- * Design System: Matte Black (#0B0B0D) + Warm Sand (#D8CBB3)
+ * Design System: Pure Matte Black + Warm Sand
  * Active Flagships & Systems:
  * 1. Suranyx (https://suranyx.com) — CEO & Co-Founder
  * 2. Vadhu-Var (https://vadhu-var.vercel.app) — Solo Founder
