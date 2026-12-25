@@ -1,24 +1,27 @@
 {
   "short_name": "Shubham Pawar",
   "name": "Shubham Pawar — Founder & Systems Architect",
+  "description": "4x AI Founder & Systems Architect. CEO & Co-Founder at Suranyx, Solo Founder of Vadhu-Var, Co-Founder & COO at Rodimus Tech.",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "48x48 32x32 16x16",
       "type": "image/x-icon"
     },
     {
       "src": "android-chrome-192x192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any maskable"
     },
     {
       "src": "android-chrome-384x384.png",
       "type": "image/png",
-      "sizes": "384x384"
+      "sizes": "384x384",
+      "purpose": "any"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
   "theme_color": "#000000",
   "background_color": "#000000"

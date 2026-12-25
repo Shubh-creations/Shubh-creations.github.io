@@ -1,35 +1,21 @@
-# Shubh // Founder & Systems Architect
+# Shubham Pawar — Founder & Systems Architect
 
-> **Ultra-minimalist personal operating system & investor brief**
-> **Repository (Standalone & Independent):** [https://github.com/Shubh-creations/Shubh-creations.github.io](https://github.com/Shubh-creations/Shubh-creations.github.io)
-> **Clean Root Domain:** [https://shubh-creations.github.io](https://shubh-creations.github.io)
+Personal founder portfolio live at **[shubhampawar.is-a.dev](https://shubhampawar.is-a.dev)**.
 
----
+- **Zero external JS frameworks** (no Tailwind Play CDN, no Lucide CDN)
+- **Single data schema** in [`js/config.js`](js/config.js) drives hero telemetry, ventures bento, execution engine, experience timeline, repositories, architecture drawers, command palette (`⌘K`), and executive dossier (`D`).
+- **Self-contained stylesheet** in [`css/styles.css`](css/styles.css) (WCAG AA+ contrast on pure matte black `#000000` with Warm Sand `#D8CBB3`).
+- **Interactive Systems Lab** in [`js/simulations.js`](js/simulations.js): browser-native Web Crypto SHA-256 hash-chained ledger verifier & PostgreSQL RLS `InitPlan` benchmark.
+- **GPU WebGL topographic contour field** in [`js/canvas-bg.js`](js/canvas-bg.js) with Canvas 2D fallback and `prefers-reduced-motion` support.
 
-## ⚡ Deployment
+## Editing Content
 
-To deploy or update:
-Double-click **`push-to-github.bat`** in `C:\My web github.io`, or run:
+Edit [`js/config.js`](js/config.js) to add, reorder, or update any venture, metric, repository, or slide—no HTML changes required. Flip `showSarvaFlowName` to `false` to mask Sarva Flow as `"Stealth Venture"` across every surface.
+
+## Deployment
 
 ```powershell
-cd "C:\My web github.io"
-git add .
+git add -A
 git commit -m "update portfolio"
 git push origin main
 ```
-
----
-
-## 💎 Features & Architecture
-
-1. **100% Original & Standalone**: Independent repository authored solely by Shubh-creations (not a fork).
-2. **Clean Root Domain**: Served directly at `https://shubh-creations.github.io/` without any subfolder paths.
-3. **Stark Editorial Luxury**: Pure OLED black `#000000`, delicate hairline borders (`rgba(255, 255, 255, 0.08)`), and high-contrast typography.
-4. **Jekyll Integration**: Configured with `_config.yml` (`jekyll-theme-minimal`, `jekyll-seo-tag`, `jekyll-sitemap`).
-5. **Interactive Due Diligence**:
-   - 8-Slide Pitch Deck Reader (`←` / `→` / `Esc` controls)
-   - SAFE Check-Size & Equity Allocation Simulator ($25K–$500K)
-   - Neural Digital Twin AI Console with streaming responses
-   - Raycast/Linear-style Command Palette (`⌘K` / `Ctrl+K`)
-   - Synthetic acoustic feedback engine (Web Audio API)
-   - 1-Pager Executive Print Mode (`Ctrl + P`)
