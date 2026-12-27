@@ -206,12 +206,62 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;`
       }
     },
     {
+      id: "supercare",
+      name: "SuperCare",
+      role: "On-Device Wellness PWA",
+      status: "Live",
+      isLive: true,
+      colSpan: "span-6",
+      url: "https://supercare-sepia.vercel.app/",
+      ctaLabel: "Live App",
+      tagline: "Private, on-device personal wellness intelligence PWA. Zero cloud, zero subscription — runs locally with schema-validated client state.",
+      tags: ["React + PWA", "Zod", "Zero Cloud"],
+      architecture: {
+        title: "SuperCare // Local-First Architecture",
+        subtitle: "Private, On-Device Personal Wellness Intelligence",
+        badge: "React · Vite PWA · Zod · Offline-First",
+        topology: `[User Browser / Installed PWA]
+       │
+       ▼ (Zero Cloud Egress)
+[Service Worker Offline Shell (registerSW.js)]
+  ├── Pre-Cached Static Assets & Manifest
+  └── Strict On-Device Execution Sandbox
+       │
+       ▼ (Client Validation Layer)
+[Zod Schema Boundary & Local State]
+  └── Zero Server Storage · Zero Subscription`,
+        invariants: [
+          {
+            name: "Zero Cloud & Zero Subscription",
+            desc: "Personal wellness data stays strictly on the user's device with no cloud backend dependency or recurring paywall."
+          },
+          {
+            name: "Offline-Capable Progressive Web App",
+            desc: "Ships with a service worker and web manifest so the application loads and operates reliably without constant network access."
+          },
+          {
+            name: "Schema-Validated Local State",
+            desc: "Uses Zod runtime validation on the client to enforce structured state integrity across sessions."
+          }
+        ],
+        codeTitle: "Local-First Invariant Summary",
+        code: `// Architecture invariants verified at supercare-sepia.vercel.app
+const SUPERCARE_INVARIANTS = {
+  runtime: "Client-side PWA (React + Vite + Service Worker)",
+  validation: "Zod runtime schemas",
+  cloudDependency: false,
+  subscriptionRequired: false,
+  themeSupport: ["charcoal", "alabaster", "aaa-solid"]
+};`
+      }
+    },
+    {
       id: "cuas",
       name: "CUAS (Counter-UAS)",
       role: "Edge Defense AI",
       status: "Private",
       isLive: false,
-      colSpan: "span-4",
+      colSpan: "span-6",
       url: null,
       tagline: "Multi-sensor autonomous drone detection, tracking, and tactical C2 fusing mmWave radar, RF, and TensorRT YOLO/ViT on NVIDIA Jetson.",
       tags: ["Jetson / TensorRT", "mmWave + Vision", "<100ms Loop"],
@@ -271,7 +321,7 @@ def execute_cuas_inference(context, d_input, d_output, stream, batch):
       role: "Media Pipeline",
       status: "Internal",
       isLive: false,
-      colSpan: "span-4",
+      colSpan: "span-6",
       url: null,
       tagline: "Local Python, FFmpeg, and PyTorch automation pipeline for end-to-end remastering, compositing, and short/long-form video production.",
       tags: ["Python + FFmpeg", "NVENC", "Zero-Touch"],
@@ -324,7 +374,7 @@ def assemble_short(video_track, voice_track, srt_file, output_path):
       role: "Venture Architecture",
       status: "Active R&D",
       isLive: false,
-      colSpan: "span-4",
+      colSpan: "span-6",
       url: null,
       tagline: "Deterministic workflow automation and modular systems venture built for high-leverage operational execution.",
       tags: ["DAG Engine", "Idempotent", "AI-Native"],
@@ -522,10 +572,11 @@ private:
     },
     {
       name: "SuperCare",
-      desc: "Private repository — intelligent care and autonomous workflow orchestration system.",
-      language: "Private",
+      desc: "Private repo, live PWA — personal wellness intelligence. Zero cloud, zero subscription, on-device only.",
+      language: "Live PWA",
       isPrivate: true,
-      url: null
+      url: "https://supercare-sepia.vercel.app/",
+      ctaLabel: "Live App ↗"
     }
   ],
 

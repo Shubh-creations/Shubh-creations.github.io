@@ -158,6 +158,22 @@ const VENTURE_GRAPHICS = {
         <div class="stage-label">AZ 042° · RF+EO/IR</div>
       </div>
     </div>`,
+  supercare: `
+    <div class="stage stage-sm">
+      <div class="stage-row">
+        <span class="stage-label">LOCAL-FIRST ENCLAVE</span>
+        <span class="stage-status-ok"><span class="dot-live-sm"></span>ON-DEVICE</span>
+      </div>
+      <svg class="stage-svg stage-svg-sm" viewBox="0 0 260 72" fill="none" aria-hidden="true">
+        <path d="M0 36H260" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+        <path class="anim-spark-trace" d="M6 38H52L64 38L74 18L88 54L100 28L110 38H156L168 38L178 22L190 50L202 32L210 38H254" stroke="#D8CBB3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="anim-node-ping" cx="178" cy="22" r="6" fill="#34D399" fill-opacity="0.2"/>
+        <circle cx="178" cy="22" r="2.6" fill="#34D399"/>
+        <rect x="8" y="52" width="84" height="15" rx="4" fill="#050505" stroke="rgba(216,203,179,0.32)"/>
+        <text x="16" y="62.5" fill="#E9DFCC" font-family="JetBrains Mono,ui-monospace,monospace" font-size="7.5">ZERO CLOUD</text>
+      </svg>
+      <div class="stage-row stage-label"><span>ZOD + SW PWA</span><span class="txt-sand">NO SUBSCRIPTION</span></div>
+    </div>`,
   "ai-shorts-factory": `
     <div class="stage stage-sm">
       <div class="stage-row">

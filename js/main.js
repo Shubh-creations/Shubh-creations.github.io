@@ -227,7 +227,7 @@
           <span class="repo-meta${r.isPrivate ? "" : " txt-sand"}">
             ${r.isPrivate ? `${icon("lock")}<span>Private Repository</span>` : `${icon("star")}<span class="repo-star-count" data-repo="${escapeHtml(r.name)}">Public Repo</span>`}
           </span>
-          <span class="repo-cta">${r.url ? "View Source ↗" : (r.specId ? "Architecture ↗" : "Access on request")}</span>
+          <span class="repo-cta">${r.ctaLabel || (r.url ? "View Source ↗" : (r.specId ? "Architecture ↗" : "Access on request"))}</span>
         </div>`;
 
       if (r.url) {
